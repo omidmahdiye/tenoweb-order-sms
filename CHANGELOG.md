@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1 — 2026-12-05
+
+- Use the supplied official Tenoweb vector logo in dashboards and setup wizards.
+- Link Tenoweb branding, author and plugin information to tenoweb.com; retain GitHub only for update delivery.
+
 ## 1.5.0 — 2026-12-05
 
 - Add a lightweight first-activation setup wizard with Skip, repeat setup from the dashboard, current-setting prefills and save-only-at-finish behavior.

@@ -161,6 +161,7 @@ if(($argv[1]??'')==='render') {
     function settings_errors() {}
     function settings_fields($name) {}
     function add_query_arg($args,$url){return $url.'?'.http_build_query($args);}
+function plugins_url($path,$file=''){return $path;}
 function admin_url($path) {return '/'.$path;}
     function wp_nonce_field($action) {echo '<input type="hidden" name="_wpnonce" value="test-nonce">';}
     function esc_attr($value) {return htmlspecialchars((string)$value,ENT_QUOTES,'UTF-8');}

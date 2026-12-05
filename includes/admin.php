@@ -10,7 +10,7 @@ final class Tenoweb_Order_SMS_Admin {
         add_action('admin_menu',function() { add_menu_page('Teno Orders SMS','Teno Orders SMS','manage_woocommerce','tenoweb-order-sms',array($this,'page'),'dashicons-email-alt',57); });
         add_action('admin_bar_menu',array($this,'toolbar'),91);
         add_action('wp_dashboard_setup',function(){if(current_user_can('manage_woocommerce')) wp_add_dashboard_widget('tenoweb_order_credit','Teno Orders SMS — SMS.ir',array($this,'credit_widget'));});
-        add_action('admin_enqueue_scripts',function(){wp_enqueue_style('teno-orders-menu',plugins_url('../assets/menu.css',__FILE__),array(),'1.5.0');});
+        add_action('admin_enqueue_scripts',function(){wp_enqueue_style('teno-orders-menu',plugins_url('../assets/menu.css',__FILE__),array(),'1.5.1');});
         add_action('admin_init',function() {
             register_setting('tenoweb_order_sms',Tenoweb_Order_SMS::OPTION,array('sanitize_callback'=>array($this,'sanitize')));
             add_filter('option_page_capability_tenoweb_order_sms',function() { return 'manage_woocommerce'; });
@@ -197,3 +197,4 @@ final class Tenoweb_Order_SMS_Admin {
         echo '<option value="__literal" '.selected($mode,'__literal',false).'>متن ثابت</option><option value="__custom" '.selected($mode,'__custom',false).'>پیشرفته: عبارت یا اطلاعات سفارشی</option></select><input aria-label="متن ثابت یا عبارت سفارشی" placeholder="متن ثابت یا عبارت سفارشی" class="tenoweb-os-value" value="'.esc_attr($value).'" '.(in_array($mode,array('__literal','__custom'),true) ? '' : 'hidden').'></td><td><button type="button" class="tw-button tw-button--danger-quiet tenoweb-os-remove">حذف</button></td></tr>';
     }
 }
+

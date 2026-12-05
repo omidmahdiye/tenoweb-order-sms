@@ -56,7 +56,7 @@ final class Tenoweb_Order_Admin_UI {
     public static function open($logs,$stats) {
         $first=self::KIND==='mobile' ? 'connection' : 'rules';
         echo '<div class="tw-app '.(self::KIND==='mobile' ? 'tenoweb-otp' : 'tenoweb-os').'" dir="rtl" data-default-panel="'.$first.'" data-product="'.self::KIND.'">';
-        echo '<header class="tw-masthead"><a class="tw-brand" href="'.esc_url(self::page_url()).'"><span class="tw-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>tenoweb<span class="tw-brand-caption">مدیریت ارتباط با مشتری</span></span></a><span class="tw-provider">Tenoweb | SMS.ir</span></header>';
+        echo '<header class="tw-masthead"><a class="tw-brand" href="https://tenoweb.com/" target="_blank" rel="noopener noreferrer"><img class="tw-brand-logo" src="'.esc_url(plugins_url('../assets/brand/tenoweb-primary-brand-on-light.svg',__FILE__)).'" width="1560" height="430" alt="Tenoweb"><span class="tw-brand-caption">مدیریت ارتباط با مشتری</span></a><span class="tw-provider"><a href="https://tenoweb.com/" target="_blank" rel="noopener noreferrer">Tenoweb</a> | SMS.ir</span></header>';
         echo '<div class="tw-product-bar"><nav aria-label="افزونه‌های Tenoweb"><a class="is-current" aria-current="page" href="'.esc_url(self::page_url()).'">'.self::icon(self::KIND==='mobile' ? 'login' : 'rules').esc_html(self::title()).'</a>';
         echo '</nav><span class="tw-mode">'.'پنل مستقل'.'</span></div>';
         echo '<div class="tw-workspace"><aside class="tw-rail"><span class="tw-rail-label">مدیریت افزونه</span><nav aria-label="بخش‌های پنل">';
@@ -95,6 +95,6 @@ final class Tenoweb_Order_Admin_UI {
     }
 
     public static function close() {
-        echo '</div></div><footer class="tw-footer"><span>Tenoweb · مدیریت ارتباط با مشتری</span><span>ساخته‌شده برای ووکامرس</span></footer><dialog class="tw-dialog" aria-labelledby="tw-dialog-title"><form method="dialog"><span class="tw-dialog-symbol">!</span><h2 id="tw-dialog-title">تایید تغییر</h2><p data-dialog-message></p><div class="tw-actions"><button class="tw-button tw-button--quiet" value="cancel" autofocus>انصراف</button><button class="tw-button tw-button--danger" value="confirm">تایید و ادامه</button></div></form></dialog></div>';
+        echo '</div></div><footer class="tw-footer"><span><a href="https://tenoweb.com/" target="_blank" rel="noopener noreferrer">Tenoweb</a> · مدیریت ارتباط با مشتری</span><span>ساخته‌شده برای ووکامرس</span></footer><dialog class="tw-dialog" aria-labelledby="tw-dialog-title"><form method="dialog"><span class="tw-dialog-symbol">!</span><h2 id="tw-dialog-title">تایید تغییر</h2><p data-dialog-message></p><div class="tw-actions"><button class="tw-button tw-button--quiet" value="cancel" autofocus>انصراف</button><button class="tw-button tw-button--danger" value="confirm">تایید و ادامه</button></div></form></dialog></div>';
     }
 }

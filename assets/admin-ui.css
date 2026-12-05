@@ -213,29 +213,6 @@
     margin-top: 8px;
     color: var(--tw-muted);
 }
-.tw-brand-mark {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    direction: ltr;
-    width: 39px;
-    height: 38px;
-    transform: skewY(-12deg);
-}
-.tw-brand-mark i {
-    display: block;
-    width: 9px;
-    background: var(--tw-blue);
-    border-radius: 3px;
-    height: 30px;
-}
-.tw-brand-mark i:nth-child(2) {
-    height: 39px;
-    background: #51bdad;
-}
-.tw-brand-mark i:nth-child(3) {
-    height: 22px;
-}
 .tw-provider {
     font-size: 11px;
     color: var(--tw-muted);
@@ -1443,3 +1420,10 @@
     bottom: 16px;
     z-index: 3;
 }
+
+.tw-app .tw-brand {flex-direction:column;align-items:flex-start;gap:6px;letter-spacing:normal;}
+.tw-app .tw-brand-logo {display:block;width:170px;height:auto;max-width:100%;object-fit:contain;}
+.tw-brand .tw-brand-caption {margin:0;}
+.tw-provider a,.tw-footer a {color:inherit;text-decoration:none;}
+.tw-provider a:hover,.tw-footer a:hover {text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:600px){.tw-app .tw-brand-logo{width:145px}}

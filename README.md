@@ -1,8 +1,10 @@
+[![Tenoweb](assets/brand/tenoweb-horizontal-brand-on-light.svg)](https://tenoweb.com/)
+
 # Teno Orders SMS
 
 Queued SMS.ir order-status notifications for customers and store administrators, with Persian configuration UI.
 
-Version **1.5.0** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
+Version **1.5.1** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
 
 ## Install
 
