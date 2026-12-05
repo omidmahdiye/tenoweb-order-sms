@@ -35,3 +35,10 @@ The initial matrix run could not start: GitHub reported that the owner account i
 - Nine local Python tests validate preparation, stable-tag/version checks, changelog extraction, draft retries, upload checksums, moved-tag rejection, published-release protection and upload destination validation.
 - Both workflow files passed actionlint 1.7.12. Local prepare-only builds generated the expected ZIP, update manifest and checksums.
 - Tests use a fake GitHub client; no new public plugin version is created to test automation. Hosted execution remains subject to the GitHub account billing restriction described above.
+
+## Local publishing without Actions
+
+- Complete local dry runs passed for both plugins: PHP syntax, PHP/JavaScript behavior suites, 17 Python release/local-publisher tests and asset preparation.
+- New tests cover no-mutation dry runs, failed-test blocking, tested-commit publication, dirty/changed source rejection, wrong remotes, published-version protection and credential handling.
+- Both workflows passed actionlint after adding local-tag routing. Existing credentials were checked read-only and have write access to both repositories; no artificial plugin release was created for this validation.
+- Local publishing uses the installed PHP runtime, not the hosted PHP matrix, and retains the same public release assets consumed by the WordPress updater.

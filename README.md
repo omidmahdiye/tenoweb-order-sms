@@ -58,3 +58,25 @@ The **Publish release** workflow checks the versions, runs all PHP/JavaScript te
 Only stable `vMAJOR.MINOR.PATCH` tags are accepted. A failed test or mismatched version stops publication. The pipeline tests and publishes the same commit, checks the remote tag has not moved, and never overwrites a published version. Interrupted uploads stay in a draft; rerun the workflow to replace its generated draft assets and finish. You can also use **Actions → Publish release → Run workflow**, enter an existing tag, and optionally select **dry_run** to test without publishing. The selected tag must contain the release scripts; older tags created before this automation will not work.
 
 To validate packaging locally without publishing, run `python scripts/release.py --tag vVERSION --prepare-only`. GitHub Actions must be enabled and the account billing lock reported during setup must be resolved. These workflows cannot execute while GitHub refuses to start jobs. Existing public releases and website update downloads are independent of that Actions restriction.
+
+### Publishing without GitHub Actions
+
+If hosted Actions are unavailable, publish directly from your computer. After updating the plugin version, readme stable tag and changelog, **commit your changes on `main`**. Then run this in the repository:
+
+```powershell
+py -3 scripts/publish_local.py --tag v1.2.1
+```
+
+On macOS/Linux use `python3` instead of `py -3`. Choose the actual new version; do not reuse an existing release. This one command validates the versions, lints PHP, runs the installed PHP/Node.js tests and Python release tests, creates an annotated tag, atomically pushes `main` and the tag, builds/verifies assets and publishes through the GitHub API. It does not need an Actions runner. It tests your locally installed PHP version rather than the hosted PHP matrix, and records that distinction in the release notes.
+
+Requirements: Python 3, PHP, Node.js, Git, and write access to this repository. Authentication uses `GH_TOKEN`/`GITHUB_TOKEN` if supplied, otherwise an existing GitHub CLI login or Git Credential Manager entry. Tokens are never written to files or printed by the publisher. Origin must point to this repository, and the working tree must be clean. Ordinary GitHub repository/release access must remain available; this method does not remove a billing lock or override repository access restrictions.
+
+Local tags include `Tenoweb-Publisher: local`. The hosted release workflow skips automatic publication for these tags to avoid two publishers racing. Retry the same local command if an upload is interrupted; it can finish its unpublished draft and will never overwrite a public release. You can explicitly use a manual Actions dispatch if you later choose to complete a local tag on a hosted runner.
+
+To validate without signing in, pushing, tagging or publishing:
+
+```powershell
+py -3 scripts/publish_local.py --tag v1.2.0 --dry-run
+```
+
+Use the version currently declared in the plugin for a dry run. Existing WordPress update discovery continues using the same public GitHub releases regardless of which publishing method created them.

@@ -24,6 +24,7 @@ jobs:
     outputs:
       sha: ${{ steps.version.outputs.sha }}
       tag: ${{ steps.version.outputs.tag }}
+      local: ${{ steps.version.outputs.local }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,14 +43,20 @@ jobs:
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git for-each-ref --format='%(contents)' "refs/tags/$RELEASE_TAG" | grep -Fxq 'Tenoweb-Publisher: local'; then
+            echo "local=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "local=false" >> "$GITHUB_OUTPUT"
+          fi
   tests:
     needs: validate
+    if: ${{ needs.validate.outputs.local != 'true' }}
     uses: ./.github/workflows/ci.yml
     with:
       ref: ${{ needs.validate.outputs.sha }}
   publish:
     needs: [validate, tests]
-    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+    if: ${{ needs.validate.outputs.local != 'true' && (github.event_name != 'workflow_dispatch' || !inputs.dry_run) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

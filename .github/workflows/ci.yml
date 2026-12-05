@@ -39,7 +39,7 @@ jobs:
       - name: Behavior and JavaScript tests
         run: php scripts/test.php
       - name: Release automation tests
-        run: python -m unittest discover -s tests -p test_release.py -v
+        run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Build installable ZIP and manifest
         run: python scripts/build.py
       - uses: actions/upload-artifact@v4

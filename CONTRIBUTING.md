@@ -8,4 +8,6 @@ For integration testing, use a disposable WordPress site with WooCommerce, test 
 
 PHP 7.4 syntax remains the minimum; prefer actively supported PHP versions for deployments. Preserve existing option names and hooks or document migrations.
 
-Release automation tests: `python -m unittest discover -s tests -p test_release.py -v`. Validate packaging with `python scripts/release.py --tag vVERSION --prepare-only`. Push a matching stable version tag to start the automated release workflow; see README for prerequisites and retries.
+Release automation tests: `python -m unittest discover -s tests -p "test_*.py" -v`. Validate packaging with `python scripts/release.py --tag vVERSION --prepare-only`. Push a matching stable version tag to start the automated release workflow; see README for prerequisites and retries.
+
+Local publishing without Actions: `python scripts/publish_local.py --tag vVERSION`. See README for the required clean main branch, credentials and dry-run mode.

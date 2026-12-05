@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +48,9 @@ class FakeGitHub:
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
+        quiet = patch("builtins.print")
+        quiet.start()
+        self.addCleanup(quiet.stop)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
