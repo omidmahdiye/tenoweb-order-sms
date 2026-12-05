@@ -7,3 +7,5 @@ Run `php scripts/test.php` (PHP and Node.js required), lint PHP files, and build
 For integration testing, use a disposable WordPress site with WooCommerce, test both HPOS and legacy order storage, and intercept SMS.ir HTTP requests with `pre_http_request`. Check plugin activation, settings permissions, deactivation/reactivation, uninstall, and frontend behavior. Test real SMS delivery only with an authorized account and test recipient.
 
 PHP 7.4 syntax remains the minimum; prefer actively supported PHP versions for deployments. Preserve existing option names and hooks or document migrations.
+
+Release automation tests: `python -m unittest discover -s tests -p test_release.py -v`. Validate packaging with `python scripts/release.py --tag vVERSION --prepare-only`. Push a matching stable version tag to start the automated release workflow; see README for prerequisites and retries.

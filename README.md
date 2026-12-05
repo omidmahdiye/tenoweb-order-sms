@@ -42,11 +42,19 @@ WordPress checks on its usual update schedule. Release metadata is cached for si
 
 The public GitHub service receives the server IP and repository/asset requests for update discovery and downloads. SMS credentials, phone numbers and site/customer data are not included. Release notes are escaped, and packages are accepted only from this plugin's own release assets. See [WordPress's update hook](https://developer.wordpress.org/reference/hooks/update_plugins_hostname/).
 
-### Publishing the next update
+### Publishing the next update (automated)
 
-1. Increase the plugin header version and readme stable tag; update the changelog and requirements.
-2. Run `php scripts/test.php`, then `python scripts/build.py`.
-3. Push the code and create a GitHub **stable release** tagged `vVERSION` on that commit. Upload the generated `tenoweb-order-sms-VERSION.zip` and `tenoweb-order-sms-update.json` from `dist/` as release assets. Publish the release only after both assets are uploaded. Use the packaged ZIP, not GitHub's automatic source archive.
-4. Update metadata must match the release version and slug. Drafts, prereleases, missing/mismatched assets, and malformed manifests are ignored. WordPress compares versions and checks PHP/WordPress requirements before installation.
+1. Increase the plugin header version and `readme.txt` stable tag, then add a matching `CHANGELOG.md` entry. Update requirements and documentation as needed.
+2. Commit and push those changes to `main`.
+3. Tag that commit and push the tag. For example, for the next patch release:
 
-Pushing a commit or tag alone does not create an update. The release manifest is generated from the plugin headers so future minimum requirements can change safely. Do not edit an already published version's assets; publish a new version instead.
+```sh
+git tag -a v1.2.1 -m "Release 1.2.1"
+git push origin v1.2.1
+```
+
+The **Publish release** workflow checks the versions, runs all PHP/JavaScript tests across PHP 7.4, 8.1, 8.3, 8.4 and 8.5, builds the ZIP/update manifest/checksums, uploads them to a draft, verifies the uploads, then publishes the release. WordPress sites with the updater can then discover it. You do not create the release or upload assets manually, and no personal access token or extra secret is needed: the publishing job uses GitHub's built-in token with repository-content write permission.
+
+Only stable `vMAJOR.MINOR.PATCH` tags are accepted. A failed test or mismatched version stops publication. The pipeline tests and publishes the same commit, checks the remote tag has not moved, and never overwrites a published version. Interrupted uploads stay in a draft; rerun the workflow to replace its generated draft assets and finish. You can also use **Actions → Publish release → Run workflow**, enter an existing tag, and optionally select **dry_run** to test without publishing. The selected tag must contain the release scripts; older tags created before this automation will not work.
+
+To validate packaging locally without publishing, run `python scripts/release.py --tag vVERSION --prepare-only`. GitHub Actions must be enabled and the account billing lock reported during setup must be resolved. These workflows cannot execute while GitHub refuses to start jobs. Existing public releases and website update downloads are independent of that Actions restriction.

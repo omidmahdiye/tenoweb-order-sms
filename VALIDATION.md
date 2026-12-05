@@ -1,4 +1,4 @@
-# Release validation — 1.1.0
+# Release validation â€” 1.1.0
 
 ## Completed locally
 
@@ -25,7 +25,13 @@ CI reports additional PHP versions; a compatibility floor does not imply a full 
 
 The initial matrix run could not start: GitHub reported that the owner account is locked due to a billing issue. No remote PHP matrix result is claimed. Resolve the account billing lock and rerun the workflow. The local PHP 8.3 and integration results above passed.
 
-## Native updater � 1.2.0
+## Native updater — 1.2.0
 
 - Regression tests cover valid release metadata, caching, failed API calls, drafts/prereleases, incorrect asset URLs, malformed manifests, escaped release notes and manual cache refresh.
 - On disposable WordPress 7.1.5 / WooCommerce 11.3.1, the native update transient detected a simulated older installed version. WordPress Plugin_Upgrader::bulk_upgrade (the Plugins-page AJAX path) installed the 1.2.0 ZIP, preserved settings and activation, and removed the update notice when current. GitHub responses/downloads were mocked for this prepublication test.
+
+## Release automation
+
+- Nine local Python tests validate preparation, stable-tag/version checks, changelog extraction, draft retries, upload checksums, moved-tag rejection, published-release protection and upload destination validation.
+- Both workflow files passed actionlint 1.7.12. Local prepare-only builds generated the expected ZIP, update manifest and checksums.
+- Tests use a fake GitHub client; no new public plugin version is created to test automation. Hosted execution remains subject to the GitHub account billing restriction described above.
