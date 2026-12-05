@@ -39,6 +39,8 @@ class FakeGitHub:
             self.release['assets'] = [a for a in self.release['assets'] if a['id'] != asset_id]
             return {}
         if method == 'PATCH':
+            if 'tag_name' not in data:
+                self.release['tag_name'] = 'untagged-regression'
             self.release.update(data)
             if data.get('draft') is False:
                 self.published = True
@@ -96,7 +98,8 @@ class ReleaseTests(unittest.TestCase):
         release.publish(client,'v1.2.0','tested-commit',self.assets(),'notes')
         self.assertTrue(client.published)
         self.assertEqual(len(client.release['assets']),3)
-        self.assertEqual(client.operations[-1],('PATCH','/releases/1'))
+        self.assertEqual(client.operations[-1],('GET','/releases/tags/v1.2.0'))
+        self.assertEqual(client.release['tag_name'],'v1.2.0')
 
     def test_never_overwrites_published_version(self):
         client=FakeGitHub({'draft':False})

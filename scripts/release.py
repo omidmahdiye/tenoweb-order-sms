@@ -92,7 +92,7 @@ def publish(client, tag, sha, assets, body):
             'body': body, 'draft': True, 'prerelease': False,
         })
     release_id = release['id']
-    client.request(f'/releases/{release_id}', 'PATCH', {'body': body, 'prerelease': False})
+    client.request(f'/releases/{release_id}', 'PATCH', {'tag_name': tag, 'target_commitish': sha, 'name': tag[1:], 'body': body, 'draft': True, 'prerelease': False})
     # A retry may replace only generated assets of an unpublished draft.
     names = {path.name for path in assets}
     for existing in release.get('assets', []):
@@ -116,8 +116,11 @@ def publish(client, tag, sha, assets, body):
     if client.request('/commits/' + tag).get('sha') != sha:
         raise ValueError('Tag moved during upload; the release remains a draft.')
     # Let GitHub choose latest by version instead of forcing an older maintenance release.
-    result = client.request(f'/releases/{release_id}', 'PATCH', {'draft': False, 'make_latest': 'legacy'})
-    print('Published ' + result['html_url'])
+    result = client.request(f'/releases/{release_id}', 'PATCH', {'tag_name': tag, 'target_commitish': sha, 'name': tag[1:], 'draft': False, 'prerelease': False, 'make_latest': 'legacy'})
+    verified = client.request('/releases/tags/' + tag)
+    if not verified or verified.get('id') != release_id or verified.get('tag_name') != tag or verified.get('draft'):
+        raise ValueError('GitHub did not publish the expected version tag; inspect the release before retrying.')
+    print('Published ' + verified['html_url'])
 
 
 def main():
