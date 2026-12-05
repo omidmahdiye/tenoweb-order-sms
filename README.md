@@ -2,7 +2,7 @@
 
 Queued SMS.ir order-status notifications for customers and store administrators, with Persian configuration UI.
 
-Version **1.3.0** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
+Version **1.3.1** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
 
 ## Install
 
@@ -91,3 +91,8 @@ Save credentials before using **Check connection**. This checks SMS.ir account c
 Activity reports show the last 200 retained events. Search, date and event/recipient filters affect the displayed rows; CSV exports all retained rows with masked numbers. Disabling logging deletes the retained report after confirmation. Dates use the WordPress site timezone and Gregorian calendar. Order acceptance is not a delivery receipt.
 
 The mobile panel includes code-length preview and editable rate-limit presets. The order panel includes separate customer/team rules, parameter mapping, copy-from-customer, preview without sending, and a ten-parameter limit.
+
+
+### Updating from 1.2.x or 1.3.0
+
+Older updaters cleared their metadata cache after WordPress checked plugins. If Check again shows nothing, wait at least one minute on the Updates screen and click it again. If the update remains unavailable, upload the latest installable ZIP through Plugins → Add New → Upload Plugin and choose to replace the installed version. Do not delete the plugin first. Version 1.3.1 fixes the manual-check ordering for future updates. Host access to WordPress.org and GitHub is still required for online update discovery.

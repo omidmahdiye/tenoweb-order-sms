@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1 — 2026-12-05
+
+- Fix manual update discovery: clear cached release metadata before WordPress runs its plugin update check.
+- Reset the core recent-check timestamp on an authorized Check again request while preserving other plugin results.
+- Add regression coverage for stale release caches, fresh WordPress caches, hook priority and permissions.
+
+
 ## 1.3.0 — 2026-12-05
 
 - Replace WordPress presentation classes with a custom responsive Persian RTL dashboard and locally bundled Vazirmatn font.

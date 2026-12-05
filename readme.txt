@@ -2,7 +2,7 @@
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,9 @@ Order notifications react to WooCommerce order status changes and do not replace
 Security and reliability update. Invalid settings no longer change shared credentials. Normalized recipients are deduplicated and expired jobs do not send.
 
 == Changelog ==
+
+= 1.3.1 =
+* Fix Check again: invalidate release metadata before WordPress checks plugins, and reset its recent-check throttle without removing other plugin results.
 
 = 1.3.0 =
 * Custom Persian RTL dashboard with scoped styles, bundled Vazirmatn typography and responsive navigation.

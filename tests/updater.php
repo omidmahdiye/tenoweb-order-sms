@@ -2,10 +2,12 @@
 define('ABSPATH',__DIR__);
 define('MINUTE_IN_SECONDS',60); define('HOUR_IN_SECONDS',3600);
 $cache=array();$requests=array();$responses=array();$allowed=true;
-function add_action(...$a) {} function add_filter(...$a) {}
+$actions=array();
+function add_action($name,$callback,$priority=10,$args=1) {global $actions;$actions[$name][]=array('callback'=>$callback,'priority'=>$priority);}
+function add_filter(...$a) {}
 function plugin_basename($file) {return basename(dirname($file)).'/'.basename($file);}
 function get_site_transient($key) {global $cache;return $cache[$key]??false;}
-function set_site_transient($key,$value,$ttl) {global $cache;$cache[$key]=$value;}
+function set_site_transient($key,$value,$ttl=0) {global $cache;$cache[$key]=$value;}
 function delete_site_transient($key) {global $cache;unset($cache[$key]);}
 function current_user_can($cap) {global $allowed;return $allowed;}
 function wp_safe_remote_get($url,$args) {global $requests,$responses;$requests[]=array($url,$args);return $responses[$url]??array('code'=>503,'body'=>'');}
@@ -50,3 +52,31 @@ $allowed=true;$updater->manual_check();$responses[$api]=array('code'=>200,'body'
 check(is_array($updater->update(false,array(),$basename,array())),'Check again refreshes cache');
 foreach($requests as $request) check(!isset($request[1]['headers']['Authorization']) && !isset($request[1]['headers']['X-API-KEY']),'No private credentials sent');
 echo "Native updater metadata, cache, release validation, details and failure handling passed.\n";
+
+// Reproduce a force-check with core's recent-check throttle still populated.
+$reset($release,$metadata);
+$cached_update=(object)array('last_checked'=>time(),'response'=>array('other/plugin.php'=>(object)array('new_version'=>'9.0.0')));
+$cache['update_plugins']=$cached_update;
+$cache_key='tenoweb_order_sms_release';
+$cache[$cache_key]=array('version'=>'1.2.1');
+$before=count($requests);
+$seen=false;
+$core=function() use(&$seen,$updater,$basename) {
+    global $cache;
+    if(time()-$cache['update_plugins']->last_checked<60) return;
+    $result=$updater->update(false,array('Version'=>'1.2.1'),$basename,array());
+    $seen=is_array($result) && $result['version']==='1.3.0';
+};
+$hook=$actions['load-update-core.php'];
+check($hook[0]['priority']<10,'Manual invalidation runs before the core update check');
+$hook[]=array('callback'=>$core,'priority'=>10);
+usort($hook,function($a,$b){return $a['priority']<=>$b['priority'];});
+foreach($hook as $entry)call_user_func($entry['callback']);
+check($seen && count($requests)===$before+2,'One Check again request refreshes stale release metadata despite a recent WP check');
+check(isset($cache['update_plugins']->response['other/plugin.php']),'Unrelated plugin update results preserved');
+$cache['update_plugins']->last_checked=12345;
+$allowed=false;$updater->manual_check();
+check($cache['update_plugins']->last_checked===12345,'Unauthorized request cannot reset core throttle');
+$allowed=true;unset($_GET['force-check']);$updater->manual_check();
+check($cache['update_plugins']->last_checked===12345,'Ordinary Updates page load does not reset core throttle');
+echo "Force-check hook order, core throttle, permissions and preserved updates passed.\n";

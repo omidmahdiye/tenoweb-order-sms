@@ -12,7 +12,8 @@ final class Tenoweb_Order_SMS_Updater {
         $this->file = $file;
         add_filter('update_plugins_github.com', array($this, 'update'), 10, 4);
         add_filter('plugins_api', array($this, 'information'), 10, 3);
-        add_action('load-update-core.php', array($this, 'manual_check'));
+        // Core checks plugins at priority 10; invalidate both caches before it runs.
+        add_action('load-update-core.php', array($this, 'manual_check'), 1);
         add_action('upgrader_process_complete', array($this, 'clear_cache'), 10, 0);
     }
 
@@ -21,7 +22,15 @@ final class Tenoweb_Order_SMS_Updater {
     }
 
     public function manual_check() {
-        if(!empty($_GET['force-check']) && current_user_can('update_plugins')) $this->clear_cache();
+        if(empty($_GET['force-check']) || !current_user_can('update_plugins')) return;
+        $this->clear_cache();
+        // Clearing only our release cache leaves core's recent-check throttle intact.
+        // Preserve other plugins' results while allowing core to refresh this request.
+        $updates = get_site_transient('update_plugins');
+        if(is_object($updates)) {
+            $updates->last_checked = 0;
+            set_site_transient('update_plugins', $updates);
+        }
     }
 
     private function json($url) {
