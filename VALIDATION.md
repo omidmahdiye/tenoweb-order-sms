@@ -20,3 +20,7 @@ The provider was mocked; no real messages were sent or charged. Generated test a
 - Verify uninstall on a disposable copy before adopting network-wide deployment.
 
 CI reports additional PHP versions; a compatibility floor does not imply a full WordPress/WooCommerce integration run on every supported version. No WordPress.org submission or marketplace certification is claimed.
+
+## GitHub Actions status
+
+The initial matrix run could not start: GitHub reported that the owner account is locked due to a billing issue. No remote PHP matrix result is claimed. Resolve the account billing lock and rerun the workflow. The local PHP 8.3 and integration results above passed.
