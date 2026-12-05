@@ -1,6 +1,6 @@
 <?php
 // Run each isolated test in a separate process, failing on the first failure.
-$tests=array('updater.php','uninstall.php','run.php');
+$tests=array('admin-managed-key.php','admin-connection.php','updater.php','uninstall.php','run.php render');
 foreach($tests as $test) {
     $args=explode(' ',$test);
     $command=escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__).'/tests/'.array_shift($args));

@@ -2,7 +2,7 @@
 
 Queued SMS.ir order-status notifications for customers and store administrators, with Persian configuration UI.
 
-Version **1.2.1** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
+Version **1.3.0** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
 
 ## Install
 
@@ -12,7 +12,7 @@ Build locally with `python scripts/build.py`; upload the generated ZIP from `dis
 
 ## Configuration
 
-Open **WooCommerce → پیامک سفارش‌ها**. Set SMS.ir credentials, administrator mobile numbers, and one rule per status/audience. Each rule uses an approved provider template ID and named parameters. Preview against a test order before enabling. The local sample text does not change the provider's approved template.
+Open **Tenoweb → پیامک سفارش‌ها**. Set SMS.ir credentials, administrator mobile numbers, and one rule per status/audience. Each rule uses an approved provider template ID and named parameters. Preview against a test order before enabling. The local sample text does not change the provider's approved template.
 
 Supports registered custom statuses, initial status assignment, HPOS, legacy order storage, and status changes originating from classic or block checkout. Re-entering a status intentionally sends a new notification. Recipient filters are normalized and deduplicated per audience. `tenoweb_order_sms_recipients` customizes recipients; `tenoweb_order_sms_variables` extends the template context. Metadata expressions accept scalar values and block common secret/authentication keys. Values must be 1–25 Unicode characters.
 
@@ -49,8 +49,8 @@ The public GitHub service receives the server IP and repository/asset requests f
 3. Tag that commit and push the tag. For example, for the next patch release:
 
 ```sh
-git tag -a v1.2.1 -m "Release 1.2.1"
-git push origin v1.2.1
+git tag -a v1.3.0 -m "Release 1.3.0"
+git push origin v1.3.0
 ```
 
 The **Publish release** workflow checks the versions, runs all PHP/JavaScript tests across PHP 7.4, 8.1, 8.3, 8.4 and 8.5, builds the ZIP/update manifest/checksums, uploads them to a draft, verifies the uploads, then publishes the release. WordPress sites with the updater can then discover it. You do not create the release or upload assets manually, and no personal access token or extra secret is needed: the publishing job uses GitHub's built-in token with repository-content write permission.
@@ -64,7 +64,7 @@ To validate packaging locally without publishing, run `python scripts/release.py
 If hosted Actions are unavailable, publish directly from your computer. After updating the plugin version, readme stable tag and changelog, **commit your changes on `main`**. Then run this in the repository:
 
 ```powershell
-py -3 scripts/publish_local.py --tag v1.2.1
+py -3 scripts/publish_local.py --tag v1.3.0
 ```
 
 On macOS/Linux use `python3` instead of `py -3`. Choose the actual new version; do not reuse an existing release. This one command validates the versions, lints PHP, runs the installed PHP/Node.js tests and Python release tests, creates an annotated tag, atomically pushes `main` and the tag, builds/verifies assets and publishes through the GitHub API. It does not need an Actions runner. It tests your locally installed PHP version rather than the hosted PHP matrix, and records that distinction in the release notes.
@@ -76,7 +76,18 @@ Local tags include `Tenoweb-Publisher: local`. The hosted release workflow skips
 To validate without signing in, pushing, tagging or publishing:
 
 ```powershell
-py -3 scripts/publish_local.py --tag v1.2.1 --dry-run
+py -3 scripts/publish_local.py --tag v1.3.0 --dry-run
 ```
 
 Use the version currently declared in the plugin for a dry run. Existing WordPress update discovery continues using the same public GitHub releases regardless of which publishing method created them.
+
+
+## Admin dashboard (1.3.0)
+
+Open **Tenoweb** in WordPress administration. Each plugin provides a standalone panel; activating both adds companion navigation under the same menu. These pages use their own scoped UI styles and local Vazirmatn font, while retaining WordPress capabilities, nonces and Settings API handling.
+
+Save credentials before using **Check connection**. This checks SMS.ir account credit without sending an SMS. Keys supplied through `TENOWEB_SMS_API_KEY` are read-only in the dashboard. Saved keys are never placed back into the password field.
+
+Activity reports show the last 200 retained events. Search, date and event/recipient filters affect the displayed rows; CSV exports all retained rows with masked numbers. Disabling logging deletes the retained report after confirmation. Dates use the WordPress site timezone and Gregorian calendar. Order acceptance is not a delivery receipt.
+
+The mobile panel includes code-length preview and editable rate-limit presets. The order panel includes separate customer/team rules, parameter mapping, copy-from-customer, preview without sending, and a ten-parameter limit.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 — 2026-12-05
+
+- Replace WordPress presentation classes with a custom responsive Persian RTL dashboard and locally bundled Vazirmatn font.
+- Add an independent Tenoweb menu, grouped with Mobile Login when both plugins are active.
+- Improve status-rule editing with customer-to-team copying, mobile parameter tables, previews, contextual help and a ten-parameter limit.
+- Add saved-key connection checks, date/result-filtered reports, masked CSV export and accessible confirmation dialogs.
+- Keep server-managed API keys read-only and prevent copying them into database settings.
+- Verify settings saves, hidden-field validation, previews, mobile layouts and standalone/combined operation in a disposable WordPress/WooCommerce site.
+
 ## 1.2.1 — 2026-12-05
 
 - Publish the maintenance release through the tested local publisher without GitHub Actions.

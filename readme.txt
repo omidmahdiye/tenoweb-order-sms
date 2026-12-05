@@ -2,7 +2,7 @@
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ The companion Tenoweb plugin is optional. Both share the SMS.ir API key stored i
 
 == External services ==
 
-SMS.ir (https://sms.ir/) receives phone numbers and template parameters to send SMS messages. The mobile plugin also queries account credit. No request is sent until configured. Consult SMS.ir for service terms and privacy practices.
+SMS.ir (https://sms.ir/) receives phone numbers and template parameters to send SMS messages. Both dashboards can query account credit with the connection-check button; the mobile plugin also displays cached credit. No request is sent until configured. Consult SMS.ir for service terms and privacy practices.
 
 == Frequently Asked Questions ==
 
@@ -39,6 +39,14 @@ Order notifications react to WooCommerce order status changes and do not replace
 Security and reliability update. Invalid settings no longer change shared credentials. Normalized recipients are deduplicated and expired jobs do not send.
 
 == Changelog ==
+
+= 1.3.0 =
+* Custom Persian RTL dashboard with scoped styles, bundled Vazirmatn typography and responsive navigation.
+* Independent Tenoweb menu or shared navigation when both companion plugins are active.
+* Saved-key connection check, protected credential controls and accessible confirmation dialogs.
+* Searchable, date-filtered activity reports with masked CSV export.
+* Clear save/discard feedback, contextual help and improved configuration workflows.
+* Server-managed API keys no longer copied into the database during settings saves.
 
 = 1.2.1 =
 * Maintenance release published through the tested local release process.
@@ -57,3 +65,7 @@ Security and reliability update. Invalid settings no longer change shared creden
 == Updates ==
 
 Upload version 1.2.0 once to enable update discovery. Keep the plugin active. Future stable GitHub releases appear in Plugins and Dashboard > Updates. GitHub receives the server IP and public repository requests, with no SMS credentials or customer data. Metadata is cached for six hours; Dashboard > Updates > Check again clears that cache. Publishing source commits alone does not publish an update.
+
+== Bundled font ==
+
+Vazirmatn v33.003 by Saber Rastikerdar and contributors, distributed under the SIL Open Font License 1.1. License: assets/fonts/OFL.txt. Font is served locally, without third-party font requests.

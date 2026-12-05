@@ -169,18 +169,18 @@ if(($argv[1]??'')==='render') {
     function selected($a,$b,$echo=true) {$result=$a==$b?'selected':'';if($echo)echo $result;return $result;}
     function submit_button($text,$type,$name,$wrap,$attrs=array()) {echo '<button class="button button-primary" type="submit" disabled>'.esc_html($text).'</button>';}
     ob_start();$admin->page();$html=ob_get_clean();
-    check(strpos($html,'id="tenoweb-os-settings" novalidate')!==false,'Native validation disabled for collapsed inactive rules');
+    check(strpos($html,'id="tenoweb-os-settings" class="tw-settings-form" novalidate')!==false,'Native validation disabled for collapsed inactive rules');
     check(strpos($html,'tenoweb-os-api-key')!==false && strpos($html,'api_key')!==false,'Own API key configuration shown');
     check(strpos($html,'page=tenoweb-mobile')===false,'Settings do not link to mobile login');
-    check(strpos($html,'tenoweb-os-overview')!==false && strpos($html,'tenoweb-os-tabs')!==false,'Settings overview and plugin navigation are rendered');
+    check(strpos($html,'tw-summary')!==false && strpos($html,'tw-product-bar')!==false,'Settings overview and plugin navigation are rendered');
     check(strpos($html,'tenoweb-os-rule-fields')!==false && strpos($html,'aria-expanded="false"')!==false,'Inactive rule fields are progressively disclosed');
-    $styles='<style>body{font:14px Tahoma,Arial;background:#f0f0f1;margin:24px}input,select,textarea,button{box-sizing:border-box;font:inherit;border:1px solid #8c8f94;border-radius:3px;padding:8px}button{cursor:pointer;background:#f6f7f7;color:#2271b1}table{width:100%;border-collapse:collapse;border:1px solid #ddd}th{text-align:right;padding:10px}h1,h2,h3{line-height:1.5}.button-primary{background:#2271b1;color:white}textarea{resize:vertical}.large-text{width:100%}</style><link rel="stylesheet" href="../assets/admin.css"><link rel="stylesheet" href="../assets/admin-enhancements.css">';
-    file_put_contents(__DIR__.'/admin-preview.html','<!doctype html><html lang="fa" dir="rtl"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$styles.$html.'<script>window.tenowebOrderSMS={url:"/ajax",nonce:"test"};</script><script src="../assets/admin.js"></script></html>');
+    $styles='<style>body{font:14px Tahoma,Arial;background:#f0f0f1;margin:24px}input,select,textarea,button{box-sizing:border-box;font:inherit;border:1px solid #8c8f94;border-radius:3px;padding:8px}button{cursor:pointer;background:#f6f7f7;color:#2271b1}table{width:100%;border-collapse:collapse;border:1px solid #ddd}th{text-align:right;padding:10px}h1,h2,h3{line-height:1.5}.button-primary{background:#2271b1;color:white}textarea{resize:vertical}.large-text{width:100%}</style><link rel="stylesheet" href="../assets/admin-ui.css">';
+    file_put_contents(__DIR__.'/admin-preview.html','<!doctype html><html lang="fa" dir="rtl"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$styles.$html.'<script>window.tenowebOrderSMS={url:"/ajax",nonce:"test"};</script><script src="../assets/admin-ui.js"></script><script src="../assets/admin.js"></script></html>');
     $options['tenoweb_order_sms_logs']=array(array('time'=>'2026-12-01 12:00:00','order'=>42,'status'=>'delivered','audience'=>'customer','result'=>'accepted','phone'=>'0912***89'));
     $_GET['tab']='logs';ob_start();$admin->page();$log_html=ob_get_clean();
     check(strpos($log_html,'0912***89')!==false && strpos($log_html,'09123456789')===false,'Built-in logs display masked recipient');
     check(strpos($log_html,'wc-status')===false && strpos($log_html,'گزارش داخلی پیامک سفارش')!==false,'Log page does not depend on WooCommerce logs');
     check(strpos($log_html,'name="action" value="tenoweb_order_sms_clear_logs"')!==false && strpos($log_html,'_wpnonce')!==false,'Log clearing uses protected admin-post action');
-    file_put_contents(__DIR__.'/admin-logs.html','<!doctype html><html lang="fa" dir="rtl"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$styles.$log_html.'<script src="../assets/admin.js"></script></html>');
+    file_put_contents(__DIR__.'/admin-logs.html','<!doctype html><html lang="fa" dir="rtl"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$styles.$log_html.'<script src="../assets/admin-ui.js"></script><script src="../assets/admin.js"></script></html>');
 }
 echo "All order SMS behavior tests passed.\n";

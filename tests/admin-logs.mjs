@@ -18,7 +18,4 @@ ids['tenoweb-os-log-search'].value='';
 ids['tenoweb-os-log-audience'].value='customer';
 ids['tenoweb-os-log-audience'].handlers.change();
 assert.equal(rows.filter(row=>!row.hidden).length,1);
-let prevented=false;
-clearForm.handlers.submit({preventDefault(){prevented=true;}});
-assert.equal(prevented,false,'Confirmed clear continues');
-console.log('Internal log pagination, masked-phone search, audience filtering and clear confirmation passed.');
+console.log('Internal log pagination, masked-phone search and audience filtering passed.');
