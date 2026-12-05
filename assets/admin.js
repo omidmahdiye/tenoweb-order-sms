@@ -39,12 +39,12 @@
                 row.hidden = false;
             });
             document.getElementById("tenoweb-os-log-count").textContent =
-                matches.length.toLocaleString("fa-IR") + " رویداد";
+                matches.length.toLocaleString("en-US") + " رویداد";
             document.getElementById("tenoweb-os-log-page").textContent =
                 "صفحه " +
-                (page + 1).toLocaleString("fa-IR") +
+                (page + 1).toLocaleString("en-US") +
                 " از " +
-                pages.toLocaleString("fa-IR");
+                pages.toLocaleString("en-US");
             pagination.hidden = matches.length <= 20;
             empty.hidden = matches.length > 0;
             empty.textContent = logRows.length
@@ -138,7 +138,7 @@
             if (!status.hidden) visible++;
         });
         form.querySelector("#tenoweb-os-count").textContent =
-            active.toLocaleString("fa-IR") + " وضعیت فعال";
+            active.toLocaleString("en-US") + " وضعیت فعال";
         form.querySelector(".tenoweb-os-empty").hidden = visible > 0;
     }
     function syncRule(rule) {
@@ -251,7 +251,7 @@
         const rule = button.closest(".tenoweb-os-rule");
         function add(name = "") {
             if (rule.querySelectorAll(".tenoweb-os-rows tr").length >= 10) {
-                message.textContent = "حداکثر ۱۰ پارامتر مجاز است.";
+                message.textContent = "حداکثر 10 پارامتر مجاز است.";
                 return null;
             }
             const fragment = document
@@ -321,7 +321,7 @@
             rule.querySelector(".tenoweb-os-extract-status").textContent =
                 names.length
                     ? count
-                        ? count.toLocaleString("fa-IR") +
+                        ? count.toLocaleString("en-US") +
                           " فیلد اضافه شد. گزینه‌های انتخاب‌شده را بررسی کنید."
                         : "همه فیلدهای متن قبلاً اضافه شده‌اند."
                     : "بخش متغیری پیدا نشد. متن قالب باید شامل #NAME# و موارد مشابه باشد.";

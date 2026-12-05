@@ -75,7 +75,7 @@ final class Tenoweb_Order_SMS_Variables {
             $value=self::render(self::expression($row['value']??''),$context,$order);
             if(is_wp_error($value)) return $value;
             $count=preg_match_all('/./us',$value,$unused);
-            if($count===false || $count>25 || $value==='') return new WP_Error('length','مقدار بخش '.$name.' باید بین ۱ تا ۲۵ کاراکتر باشد. اطلاعات کوتاه‌تری انتخاب کنید و دوباره پیش‌نمایش بگیرید.');
+            if($count===false || $count>25 || $value==='') return new WP_Error('length','مقدار بخش '.$name.' باید بین 1 تا 25 کاراکتر باشد. اطلاعات کوتاه‌تری انتخاب کنید و دوباره پیش‌نمایش بگیرید.');
             $result[]=array('name'=>$name,'value'=>$value);
         }
         return $result;

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.2 — 2026-12-05
+
+- Standardize plugin-provided numbers to English digits in dashboard text, previews, validation messages, credit balances, counters and pagination.
+- Use English formatting for numeric/date controls and locale-independent credit formatting.
+- Preserve Persian/Arabic digit normalization for phone numbers, OTP entry and supported searches.
+- Publish a new stable version to verify native updates from 1.3.1.
+
+
 ## 1.3.1 — 2026-12-05
 
 - Fix manual update discovery: clear cached release metadata before WordPress runs its plugin update check.

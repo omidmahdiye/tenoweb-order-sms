@@ -25,7 +25,7 @@ final class Tenoweb_Order_Admin_UI {
             if(wp_remote_retrieve_response_code($response)!==200 || !is_array($body) || (int)($body['status']??0)!==1 || !is_numeric($body['data']??null)) {
                 wp_send_json_error(array('message'=>'کلید یا دسترسی پنل تایید نشد. کلید ذخیره‌شده و محدودیت IP را در SMS.ir بررسی کنید.'),502);
             }
-            $data=array('message'=>'اتصال تایید شد.','credit'=>number_format_i18n((float)$body['data'],0),'checked_at'=>current_time('mysql'));
+            $data=array('message'=>'اتصال تایید شد.','credit'=>number_format((float)$body['data'],0,'.',','),'checked_at'=>current_time('mysql'));
             set_transient($cache_key,$data,30);
             set_transient('tenoweb_sms_credit',array('value'=>$body['data']),300);
             wp_send_json_success($data);
