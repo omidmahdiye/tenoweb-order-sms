@@ -24,3 +24,8 @@ CI reports additional PHP versions; a compatibility floor does not imply a full 
 ## GitHub Actions status
 
 The initial matrix run could not start: GitHub reported that the owner account is locked due to a billing issue. No remote PHP matrix result is claimed. Resolve the account billing lock and rerun the workflow. The local PHP 8.3 and integration results above passed.
+
+## Native updater — 1.2.0
+
+- Regression tests cover valid release metadata, caching, failed API calls, drafts/prereleases, incorrect asset URLs, malformed manifests, escaped release notes and manual cache refresh.
+- On disposable WordPress 7.1.5 / WooCommerce 11.3.1, the native update transient detected a simulated older installed version. WordPress Plugin_Upgrader::bulk_upgrade (the Plugins-page AJAX path) installed the 1.2.0 ZIP, preserved settings and activation, and removed the update notice when current. GitHub responses/downloads were mocked for this prepublication test.

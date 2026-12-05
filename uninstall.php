@@ -20,3 +20,5 @@ if(is_multisite()) {
         $offset+=count($ids);
     } while(count($ids)===100);
 } else { $cleanup(); }
+
+delete_site_transient('tenoweb_order_sms_release');

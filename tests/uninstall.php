@@ -2,6 +2,7 @@
 define('WP_UNINSTALL_PLUGIN',true);
 $blog=1;
 $sites=array(1=>array('tenoweb_order_sms_settings'=>array(),'tenoweb_mobile_settings'=>array(),'tenoweb_sms_api_key'=>'shared'),2=>array('tenoweb_order_sms_settings'=>array(),'tenoweb_sms_api_key'=>'orphan'));
+function delete_site_transient($key) {}
 function is_multisite() { return true; }
 function get_sites($args) { return array_slice(array(1,2),$args['offset'],$args['number']); }
 function switch_to_blog($id) { global $blog; $blog=$id; }

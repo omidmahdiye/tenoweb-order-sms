@@ -2,7 +2,7 @@
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,9 +40,16 @@ Security and reliability update. Invalid settings no longer change shared creden
 
 == Changelog ==
 
+= 1.2.0 =
+* Native WordPress updates and release details from public GitHub releases.
+
 = 1.1.0 =
 * Hardened request and settings validation, SMS transport and cleanup.
 * Added regression tests, CI, public documentation and reproducible release packaging.
 
 = 1.0.0 =
 * Initial version.
+
+== Updates ==
+
+Upload version 1.2.0 once to enable update discovery. Keep the plugin active. Future stable GitHub releases appear in Plugins and Dashboard > Updates. GitHub receives the server IP and public repository requests, with no SMS credentials or customer data. Metadata is cached for six hours; Dashboard > Updates > Check again clears that cache. Publishing source commits alone does not publish an update.

@@ -2,10 +2,11 @@
 /**
  * Plugin Name: Tenoweb WooCommerce Order SMS
  * Description: Independent SMS.ir order status notifications for WooCommerce.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.5
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Update URI: https://github.com/omidmahdiye/tenoweb-order-sms
  * Plugin URI: https://tenoweb.com
  * Author: Tenoweb Author
  * Author URI: https://tenoweb.com
@@ -14,6 +15,8 @@
  * Text Domain: tenoweb-order-sms
  */
 defined('ABSPATH') || exit;
+require_once __DIR__.'/includes/updater.php';
+new Tenoweb_Order_SMS_Updater(__FILE__);
 require_once __DIR__.'/includes/variables.php';
 require_once __DIR__.'/includes/admin.php';
 
