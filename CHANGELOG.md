@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 — 2026-12-05
+
+- Publish the maintenance release through the tested local publisher without GitHub Actions.
+- Include release automation and local publishing documentation in the source repository.
+- Provide a stable update from 1.2.0 for testing the native WordPress Update now flow. Login, SMS settings and delivery behavior are unchanged.
+
 ## 1.2.0 — 2026-12-05
 
 - Add native WordPress update notices, version details and installable packages from stable GitHub releases.

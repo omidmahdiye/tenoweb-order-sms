@@ -2,7 +2,7 @@
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,10 @@ Order notifications react to WooCommerce order status changes and do not replace
 Security and reliability update. Invalid settings no longer change shared credentials. Normalized recipients are deduplicated and expired jobs do not send.
 
 == Changelog ==
+
+= 1.2.1 =
+* Maintenance release published through the tested local release process.
+* Supports testing the native WordPress upgrade from 1.2.0.
 
 = 1.2.0 =
 * Native WordPress updates and release details from public GitHub releases.
