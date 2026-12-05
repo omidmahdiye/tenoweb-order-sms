@@ -1,0 +1,35 @@
+# Tenoweb Order SMS for WooCommerce
+
+Queued SMS.ir order-status notifications for customers and store administrators, with Persian configuration UI.
+
+Version **1.1.0** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
+
+## Install
+
+Download the installable ZIP from this repository's Releases, then use **WordPress → Plugins → Add New → Upload Plugin**. Activate WooCommerce first. The two Tenoweb plugins work independently and can also share one SMS.ir API key.
+
+Build locally with `python scripts/build.py`; upload the generated ZIP from `dist/`. GitHub's automatic source ZIP includes development files and is not the recommended install package.
+
+## Configuration
+
+Open **WooCommerce → پیامک سفارش‌ها**. Set SMS.ir credentials, administrator mobile numbers, and one rule per status/audience. Each rule uses an approved provider template ID and named parameters. Preview against a test order before enabling. The local sample text does not change the provider's approved template.
+
+Supports registered custom statuses, initial status assignment, HPOS, legacy order storage, and status changes originating from classic or block checkout. Re-entering a status intentionally sends a new notification. Recipient filters are normalized and deduplicated per audience. `tenoweb_order_sms_recipients` customizes recipients; `tenoweb_order_sms_variables` extends the template context. Metadata expressions accept scalar values and block common secret/authentication keys. Values must be 1–25 Unicode characters.
+
+Delivery uses WooCommerce Action Scheduler, falling back to WP-Cron. Configure reliable cron and monitor **WooCommerce → Status → Scheduled Actions**. Each job is claimed once; ambiguous network failures are not automatically retried because the provider may already have accepted and charged the message. An accepted API response is not a delivery receipt. Disabled rules cancel queued jobs. Jobs older than seven days are discarded. Deactivation cancels scheduled delivery; old payloads are cleaned after reactivation and are not automatically resent.
+
+Logs retain the latest 200 masked events when enabled. Private order notes contain recipient phone numbers and delivery outcomes; they follow WooCommerce's order retention policies. Pending jobs contain the phone and rendered template values. Successful processing removes the payload; daily cleanup removes jobs and claims older than seven days. Uninstall removes settings, plugin logs and queued payloads, and preserves orders and their notes.
+
+## Credentials and privacy
+
+Set the shared API key in either plugin's settings, or define `TENOWEB_SMS_API_KEY` in server-managed `wp-config.php`. The constant takes precedence over database settings. Never commit the real value. Clearing the database key affects both plugins; it does not override the constant.
+
+SMS.ir receives the destination phone and configured template parameters over HTTPS. This requires an SMS.ir account, credit, an API key and approved verification templates. Review [SMS.ir](https://sms.ir/) terms and privacy practices and disclose this service in the site's privacy policy. Requests disable HTTP redirects to avoid forwarding credentials and bound response size to 64 KiB. No analytics or telemetry are sent by this plugin.
+
+Uninstall removes the shared key only when the companion plugin has no stored settings. Site-specific options are cleaned across multisite; customer accounts are preserved. Multisite/network deployment still requires staging validation.
+
+## Validation and support scope
+
+Fast PHP/JavaScript regression tests and PHP syntax checks are included; run `php scripts/test.php`. CI runs the regression suite on PHP 7.4, 8.1, 8.3, 8.4 and 8.5. Local validation used PHP 8.3.33, WordPress 7.1.5 and WooCommerce 11.3.1 with the SQLite integration test backend. Real MySQL/MariaDB, persistent object caches, multisite, themes, payment gateways and live SMS delivery require staging acceptance testing. PHP 7.4 is a syntax compatibility floor, not a recommendation to deploy an unsupported runtime.
+
+This release targets Persian-language stores using Iranian `09xxxxxxxxx` numbers and SMS.ir. It is not a multi-provider or international-number plugin. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

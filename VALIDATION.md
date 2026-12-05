@@ -1,0 +1,22 @@
+# Release validation — 1.1.0
+
+## Completed locally
+
+- PHP 8.3.33: syntax checks for every PHP file; isolated behavior regression tests; Node.js tests for admin forms, log filtering/pagination and OTP response handling where applicable.
+- Disposable WordPress 7.1.5 / WooCommerce 11.3.1 with the WordPress SQLite integration backend: activation of both plugins, Options API persistence and OTP cleanup.
+- HTTP OTP journey: bootstrap and session cookie, mocked SMS, registration/login, WordPress authentication cookie and rejection of a consumed code.
+- Real WooCommerce status transitions under HPOS and legacy storage: one queued job, one provider call despite duplicate workers, payload removal and saved private order notes.
+- Network uninstall regression: per-site settings removed, shared credentials retained for the companion and deleted when orphaned.
+
+The provider was mocked; no real messages were sent or charged. Generated test accounts, database, HTTP capture and local server configuration are excluded from this repository and its release ZIP.
+
+## Deployment acceptance checklist
+
+- Back up and test on staging with your production PHP, MySQL/MariaDB, theme, object cache, payment gateway and reverse proxy.
+- Use HTTPS; verify client IP handling and configure rate limits for shared-IP traffic.
+- Configure SMS.ir credentials, approved templates and credit; validate one authorized test recipient.
+- Verify cron/Action Scheduler, failure handling and retention.
+- Check the documented account migration and classic-checkout scope of Mobile Login.
+- Verify uninstall on a disposable copy before adopting network-wide deployment.
+
+CI reports additional PHP versions; a compatibility floor does not imply a full WordPress/WooCommerce integration run on every supported version. No WordPress.org submission or marketplace certification is claimed.
