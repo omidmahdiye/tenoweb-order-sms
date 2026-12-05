@@ -50,7 +50,7 @@ final class Tenoweb_Order_Admin_UI {
     public static function page_url($logs=false) { return admin_url('admin.php?page='.(self::KIND==='mobile' ? 'tenoweb-mobile' : 'tenoweb-order-sms').($logs ? '&tab=logs' : '')); }
     public static function title() { return 'پیامک سفارشات تنو'; }
     public static function navigation() {
-        return self::KIND==='mobile' ? array('connection'=>'اتصال پیامکی','login'=>'ورود و ثبت‌نام','security'=>'امنیت','preferences'=>'سایر تنظیمات','guide'=>'راهنما') : array('rules'=>'قوانین ارسال','connection'=>'اتصال و دریافت‌کنندگان','preferences'=>'تنظیمات گزارش','guide'=>'راهنما');
+        return self::KIND==='mobile' ? array('connection'=>'اتصال پیامکی','login'=>'ورود و ثبت‌نام','security'=>'امنیت','preferences'=>'سایر تنظیمات','guide'=>'راهنما') : array('rules'=>'قوانین ارسال','connection'=>'اتصال پیامکی','preferences'=>'تنظیمات گزارش','guide'=>'راهنما');
     }
 
     public static function open($logs,$stats) {
@@ -82,10 +82,15 @@ final class Tenoweb_Order_Admin_UI {
     public static function connection($s) {
         $mobile=self::KIND==='mobile';$id=$mobile ? 'tenoweb-api_key' : 'tenoweb-os-api-key';
         $managed=defined('TENOWEB_SMS_API_KEY');
-        echo '<div class="tw-connection"><div class="tw-connection-brand"><span class="tw-service-mark">sms<span>.ir</span></span><span class="tw-pill '.(!empty($s['api_key']) ? 'tw-pill--success' : 'tw-pill--warning').'">'.($managed ? 'مدیریت‌شده در سرور' : (!empty($s['api_key']) ? 'کلید ذخیره شده' : 'نیاز به راه‌اندازی')).'</span></div><p class="tw-help">'.(self::together() ? 'تغییر این کلید روی هر دو افزونه اثر دارد.' : 'کلید API را از پنل SMS.ir دریافت کنید.').'</p>';
-        echo '<div class="tw-field"><label for="'.$id.'">کلید API'.(self::together() ? ' مشترک' : '').'</label><div class="tw-input-action"><input id="'.$id.'" data-api-input name="'.self::OPTION.'[api_key]" type="password" dir="ltr" value="" autocomplete="new-password" '.($managed ? 'disabled' : '').' placeholder="'.(!empty($s['api_key']) ? 'برای حفظ کلید ذخیره‌شده، خالی بگذارید' : 'کلید API خود را وارد کنید').'" aria-describedby="tw-key-help"><button type="button" class="tw-button tw-button--quiet '.($mobile ? 'tenoweb-otp-reveal' : 'tenoweb-os-reveal').'" aria-controls="'.$id.'" aria-pressed="false" '.($managed ? 'disabled' : '').'>نمایش</button></div><p class="tw-help" id="tw-key-help">'.($managed ? 'کلید از تنظیمات سرور خوانده می‌شود و در این صفحه قابل تغییر نیست.' : 'کلید ذخیره‌شده نمایش داده نمی‌شود. تنها کلیدی که تایپ می‌کنید قابل مشاهده است.').'</p></div>';
-        echo '<div class="tw-connection-actions"><button class="tw-button tw-button--secondary" type="button" data-check-connection '.(empty($s['api_key']) ? 'disabled' : '').'>'.self::icon('connection').'بررسی اتصال</button><span class="tw-help">از کلید ذخیره‌شده استفاده می‌کند؛ پیامکی ارسال نمی‌شود.</span></div><div class="tw-connection-result" data-connection-result role="status" aria-live="polite"></div>';
-        echo '<details class="tw-danger-details"><summary>حذف کلید ذخیره‌شده</summary><label class="tw-check '.($mobile ? 'tenoweb-otp-clear-key' : '').'"><input type="checkbox" name="'.self::OPTION.'[clear_api_key]" value="1" '.($managed ? 'disabled' : '').'><span>با ذخیره تنظیمات، کلید پیامکی حذف شود.</span></label><p class="tw-help">'.(self::together() ? 'ارسال پیامک در هر دو افزونه متوقف خواهد شد.' : 'تا ورود کلید جدید، ارسال پیامک متوقف خواهد شد.').'</p></details></div>';
+        $saved=!empty($s['api_key']);
+        echo '<div class="tw-connection"><div class="tw-connection-brand"><span class="tw-service-mark">sms<span>.ir</span></span><span class="tw-pill '.($saved ? 'tw-pill--success' : 'tw-pill--warning').'">'.($managed ? 'مدیریت‌شده در سرور' : ($saved ? 'کلید ذخیره شده' : 'نیاز به راه‌اندازی')).'</span></div>';
+        if($managed) echo '<p class="tw-help">کلید از تنظیمات سرور خوانده می‌شود.</p>';
+        else {
+            echo '<details class="tw-key-editor" '.(!$saved ? 'open' : '').'><summary>'.self::icon('preferences').($saved ? 'تغییر کلید API' : 'افزودن کلید API').'</summary><div class="tw-disclosure-body"><div class="tw-field"><label for="'.$id.'">کلید API'.(self::together() ? ' مشترک' : '').'</label><div class="tw-input-action"><input id="'.$id.'" data-api-input name="'.self::OPTION.'[api_key]" type="password" dir="ltr" value="" autocomplete="new-password" placeholder="کلید جدید" aria-describedby="tw-key-help"><button type="button" class="tw-button tw-button--quiet '.($mobile ? 'tenoweb-otp-reveal' : 'tenoweb-os-reveal').'" aria-controls="'.$id.'" aria-pressed="false">نمایش</button></div><p class="tw-help" id="tw-key-help">'.(self::together() ? 'کلید هر دو افزونه تغییر می‌کند.' : 'کلید را از پنل SMS.ir دریافت کنید.').'</p></div></div></details>';
+        }
+        echo '<div class="tw-connection-actions"><button class="tw-button tw-button--secondary" type="button" data-check-connection '.(!$saved ? 'disabled' : '').'>'.self::icon('connection').'بررسی اتصال</button><span class="tw-help">بدون ارسال پیامک</span></div><div class="tw-connection-result" data-connection-result role="status" aria-live="polite"></div>';
+        if($saved && !$managed) echo '<details class="tw-danger-details"><summary>حذف کلید API</summary><div class="tw-disclosure-body"><p class="tw-help">'.(self::together() ? 'ارسال پیامک در هر دو افزونه متوقف می‌شود.' : 'ارسال پیامک متوقف می‌شود.').'</p><label class="tw-check '.($mobile ? 'tenoweb-otp-clear-key' : '').'"><input type="checkbox" name="'.self::OPTION.'[clear_api_key]" value="1"><span>کلید با ذخیره تنظیمات حذف شود</span></label></div></details>';
+        echo '</div>';
     }
 
     public static function save_bar($class,$status_id='') {

@@ -274,8 +274,8 @@
             const output = form.querySelector("[data-connection-result]");
             output.classList.remove("is-error");
             if (
-                form.querySelector("[data-api-input]").value ||
-                form.querySelector('[name$="[clear_api_key]"]').checked
+                form.querySelector("[data-api-input]")?.value ||
+                form.querySelector('[name$="[clear_api_key]"]')?.checked
             ) {
                 output.textContent =
                     "ابتدا تغییر کلید را ذخیره کنید، سپس اتصال را بررسی کنید.";

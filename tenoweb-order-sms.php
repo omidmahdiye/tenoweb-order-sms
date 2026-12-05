@@ -2,7 +2,7 @@
 /**
  * Plugin Name: پیامک سفارشات تنو
  * Description: ارسال پیامک وضعیت سفارش به مشتری و مدیر فروشگاه با SMS.ir.
- * Version: 1.6.1
+ * Version: 1.6.2
  * Requires at least: 6.5
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html

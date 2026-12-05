@@ -4,7 +4,7 @@
 
 Queued SMS.ir order-status notifications for customers and store administrators, with Persian configuration UI.
 
-Version **1.6.1** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
+Version **1.6.2** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
 
 ## Install
 

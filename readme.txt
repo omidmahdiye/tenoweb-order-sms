@@ -2,7 +2,7 @@
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,13 @@ Security and reliability update. Invalid settings no longer change shared creden
 3. پنل در حالت تیره
 
 == Changelog ==
+
+= 1.6.2 =
+* Fix filled button hover/pressed contrast and disabled states in light and dark mode.
+* Introduce keyboard-accessible dropdowns and a Jalali log calendar with English digits, preserving native form values and ISO filtering.
+* Refine product accents, navigation, notices, saved-key management, help accordions and settings transfer.
+* Add short interaction animations with reduced-motion support and responsive browser regression coverage.
+* Add validated recipient chips and a compact rule editor with a separate preview; rename the toolbar credit label.
 
 = 1.6.1 =
 * Make the independent order SMS dashboard more compact with larger, more readable labels and controls.
