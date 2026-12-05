@@ -1338,3 +1338,108 @@
         font-size: 14px;
     }
 }
+
+.tw-tools-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+}
+.tw-wizard {
+    background: white;
+    border: 1px solid var(--tw-line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    scroll-margin-top: 48px;
+}
+.tw-wizard h2 {
+    font-size: 22px;
+    margin: 0;
+}
+.tw-wizard p {
+    color: var(--tw-muted);
+    margin: 8px 0;
+}
+.tw-wizard-progress {
+    font-variant-numeric: tabular-nums;
+    color: var(--tw-blue);
+    font-weight: 700;
+    margin: 16px 0 8px;
+}
+.tw-wizard-steps {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0;
+    list-style: none;
+    margin: 0 0 20px;
+}
+.tw-wizard-steps li {
+    padding: 6px 10px;
+    border-bottom: 2px solid var(--tw-line);
+    font-size: 12px;
+}
+.tw-wizard-steps [aria-current="step"] {
+    color: var(--tw-blue);
+    border-color: var(--tw-blue);
+    font-weight: 700;
+}
+.tw-app.is-wizard .tw-rail,
+.tw-app.is-wizard .tw-summary,
+.tw-app.is-wizard .tw-page-heading,
+.tw-app.is-wizard .tw-tools-links,
+.tw-app.is-wizard .tw-savebar {
+    display: none;
+}
+.tw-app.is-wizard .tw-workspace {
+    grid-template-columns: 1fr;
+}
+.tw-app.is-wizard .tw-main {
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+}
+.tw-import-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    direction: ltr;
+    max-height: 300px;
+    overflow: auto;
+    min-width: 120px;
+    max-width: 440px;
+    font: 12px/1.7 monospace;
+}
+.tw-app input[type="file"] {
+    max-width: 100%;
+}
+@media (max-width: 600px) {
+    .tw-wizard {
+        padding: 18px;
+    }
+    .tw-wizard-steps li {
+        font-size: 11px;
+        padding: 4px;
+    }
+    .tw-wizard .tw-actions {
+        flex-wrap: wrap;
+    }
+    .tw-wizard .tw-button {
+        min-height: 44px;
+    }
+}
+
+.tw-wizard-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 24px;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--tw-line);
+    border-radius: 12px;
+    position: sticky;
+    bottom: 16px;
+    z-index: 3;
+}

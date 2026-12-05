@@ -2,7 +2,7 @@
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,11 @@ Order notifications react to WooCommerce order status changes and do not replace
 Security and reliability update. Invalid settings no longer change shared credentials. Normalized recipients are deduplicated and expired jobs do not send.
 
 == Changelog ==
+
+= 1.5.0 =
+* Add a lightweight first-activation setup wizard with Skip, repeat setup from the dashboard, current-setting prefills and save-only-at-finish behavior.
+* Add validated JSON settings export/import with credential/local-reference exclusion, preview confirmation, stale-preview rejection, per-user expiring previews, nonce and capability checks.
+* Reuse the existing order rule editor and validation in setup, preserving current recipients and rules.
 
 = 1.4.0 =
 * Separate Teno Orders SMS top-level menu, teal dashboard, toolbar item and credit widget.

@@ -4,7 +4,10 @@ $cleanup=function() {
 global $wpdb;
 $names=$wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'tenoweb\\_os\\_job\\_%' OR option_name LIKE 'tenoweb\\_os\\_claim\\_%'");
 foreach($names as $name) delete_option($name);
+$previews=$wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_teno\\_order\\_%' OR option_name LIKE '\\_transient\\_timeout\\_teno\\_order\\_%'");
+foreach($previews as $name) delete_option($name);
 delete_option('tenoweb_order_sms_settings');
+delete_option('teno_order_setup');
 delete_option('tenoweb_order_sms_logs');
 wp_clear_scheduled_hook('tenoweb_order_sms_cleanup');
 wp_clear_scheduled_hook('tenoweb_order_sms_deliver');

@@ -23,6 +23,7 @@
             /* Storage is optional. */
         }
         history.replaceState(null, "", "#" + id);
+        app.dispatchEvent(new CustomEvent("tenoweb:panel", { detail: id }));
         if (focus) {
             const heading = target.querySelector("h2");
             heading.tabIndex = -1;
@@ -71,6 +72,125 @@
             );
             dialog.showModal();
         });
+    }
+
+    const wizard = app.querySelector("[data-wizard]");
+    if (wizard && form) {
+        const order =
+            app.dataset.product === "mobile"
+                ? [
+                      "connection",
+                      "login",
+                      "appearance",
+                      "security",
+                      "preferences",
+                  ]
+                : ["connection", "rules", "preferences"];
+        const steps = order
+            .map((id) => panels.find((p) => p.dataset.panel === id))
+            .filter(Boolean);
+        const statusForm = app.querySelector("[data-wizard-status]");
+        if (
+            wizard.dataset.saved === "yes" &&
+            !app.querySelector(".tw-notice--error")
+        ) {
+            statusForm.elements.task.value = "finish";
+            statusForm.submit();
+        } else {
+            app.classList.add("is-wizard");
+            const progress = wizard.querySelector(".tw-wizard-progress");
+            const list = wizard.querySelector(".tw-wizard-steps");
+            const next = wizard.querySelector("[data-wizard-next]");
+            const prev = wizard.querySelector("[data-wizard-prev]");
+            let index = 0;
+            const footer = document.createElement("div");
+            footer.className = "tw-wizard-footer";
+            const mirrors = [
+                prev,
+                next,
+                wizard.querySelector("[data-wizard-skip]"),
+            ].map((original) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = original.className;
+                button.addEventListener("click", () => original.click());
+                footer.append(button);
+                return { original, button };
+            });
+            form.after(footer);
+            steps.forEach((step, i) => {
+                const li = document.createElement("li");
+                li.textContent = step.querySelector("h2").textContent;
+                list.append(li);
+            });
+            function sync(id) {
+                const found = steps.findIndex((p) => p.dataset.panel === id);
+                if (found >= 0) index = found;
+                progress.textContent = `گام ${index + 1} از ${steps.length}`;
+                [...list.children].forEach((li, i) => {
+                    if (i === index) li.setAttribute("aria-current", "step");
+                    else li.removeAttribute("aria-current");
+                });
+                prev.disabled = index === 0;
+                next.textContent =
+                    index === steps.length - 1
+                        ? "ذخیره و پایان راه‌اندازی"
+                        : "بعدی";
+                wizard.querySelector("[data-wizard-title]").textContent =
+                    steps[index].querySelector("h2").textContent;
+                mirrors.forEach(({ original, button }) => {
+                    button.textContent = original.textContent;
+                    button.disabled = original.disabled;
+                });
+            }
+            app.addEventListener("tenoweb:panel", (event) =>
+                sync(event.detail),
+            );
+            function move(i) {
+                openPanel(steps[i].dataset.panel);
+                wizard
+                    .querySelector("[data-wizard-title]")
+                    .focus({ preventScroll: true });
+                wizard.scrollIntoView({ block: "start", behavior: "instant" });
+            }
+            prev.addEventListener("click", () => move(Math.max(0, index - 1)));
+            next.addEventListener("click", () => {
+                if (index === steps.length - 1) {
+                    const submit = form.querySelector('button[name="submit"]');
+                    submit.disabled = false;
+                    form.requestSubmit(submit);
+                    return;
+                }
+                const invalid = [
+                    ...steps[index].querySelectorAll("input,select,textarea"),
+                ].find(
+                    (input) =>
+                        input.offsetParent !== null &&
+                        !input.disabled &&
+                        !input.checkValidity(),
+                );
+                if (invalid) {
+                    invalid.reportValidity();
+                    return;
+                }
+                move(index + 1);
+            });
+            wizard
+                .querySelector("[data-wizard-skip]")
+                .addEventListener("click", async () => {
+                    if (
+                        form.classList.contains("is-dirty") &&
+                        !(await confirmChange(
+                            "تغییرات ذخیره نشده کنار گذاشته شوند و راه‌اندازی رد شود؟",
+                        ))
+                    )
+                        return;
+                    window.dispatchEvent(new Event("tenoweb:discard"));
+                    statusForm.elements.task.value = "skip";
+                    statusForm.submit();
+                });
+            openPanel(steps[0].dataset.panel);
+        }
     }
     app.addEventListener(
         "submit",

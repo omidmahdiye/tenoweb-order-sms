@@ -6,6 +6,7 @@ class WP_Error { private $message; public function __construct($code,$message) {
 function is_wp_error($value) {return $value instanceof WP_Error;}
 function add_action(...$args) {}
 function add_filter(...$args) {}
+function register_activation_hook(...$args) {}
 function register_deactivation_hook(...$args) {}
 function wp_parse_args($value,$defaults) {return array_merge($defaults,$value);}
 function get_option($key,$default=false) {global $options; return $options[$key]??$default;}
@@ -159,7 +160,8 @@ if(($argv[1]??'')==='render') {
     function current_user_can($cap) {return true;}
     function settings_errors() {}
     function settings_fields($name) {}
-    function admin_url($path) {return '/'.$path;}
+    function add_query_arg($args,$url){return $url.'?'.http_build_query($args);}
+function admin_url($path) {return '/'.$path;}
     function wp_nonce_field($action) {echo '<input type="hidden" name="_wpnonce" value="test-nonce">';}
     function esc_attr($value) {return htmlspecialchars((string)$value,ENT_QUOTES,'UTF-8');}
     function esc_html($value) {return esc_attr($value);}

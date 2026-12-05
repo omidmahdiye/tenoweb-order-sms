@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 — 2026-12-05
+
+- Add a lightweight first-activation setup wizard with Skip, repeat setup from the dashboard, current-setting prefills and save-only-at-finish behavior.
+- Add validated JSON settings export/import with credential/local-reference exclusion, preview confirmation, stale-preview rejection, per-user expiring previews, nonce and capability checks.
+- Reuse the existing order rule editor and validation in setup, preserving current recipients and rules.
+
 ## 1.4.0 — 2026-12-05
 
 - Rename the product to Teno Orders SMS and always provide an independent top-level WordPress menu.

@@ -64,6 +64,7 @@ final class Tenoweb_Order_Admin_UI {
         echo '<a class="tw-rail-link '.($logs ? 'is-current' : '').'" '.($logs ? 'aria-current="page"' : '').' href="'.esc_url(self::page_url(true)).'">'.self::icon('logs').'<span>گزارش فعالیت</span></a></nav><div class="tw-rail-note">'.self::icon('security').'<strong>اطلاعات شما، در سایت شما</strong><p>شماره‌ها در گزارش ماسک می‌شوند. کد ورود و کلید API در خروجی گزارش نیستند.</p></div></aside>';
         echo '<div class="tw-main"><div class="tw-page-heading"><div><p class="tw-breadcrumb">'.esc_html(self::title()).' / مدیریت</p><h1>'.($logs ? 'گزارش فعالیت' : (self::KIND==='mobile' ? 'ورودی ساده‌تر برای مشتریان' : 'هر سفارش، یک ارتباط به‌موقع')).'</h1><p>'.($logs ? 'رویدادها را بررسی کنید، نتیجه را پیدا کنید و خروجی بگیرید.' : (self::KIND==='mobile' ? 'از اتصال پیامکی تا تجربه ورود، همه‌چیز را اینجا تنظیم کنید.' : 'مشخص کنید در هر مرحله از سفارش، چه کسی پیامک دریافت کند.')).'</p></div><a class="tw-button tw-button--quiet" href="'.esc_url(self::page_url(!$logs)).'">'.self::icon($logs ? 'preferences' : 'logs').($logs ? 'بازگشت به تنظیمات' : 'مشاهده گزارش').'</a></div>';
         self::notices();
+        Teno_Order_Tools::controls();
         echo '<div class="tw-summary" aria-label="خلاصه وضعیت">';
         foreach($stats as $stat) echo '<div><span>'.esc_html($stat[0]).'</span><strong class="'.esc_attr($stat[2]??'').'">'.esc_html($stat[1]).'</strong></div>';
         echo '</div>';

@@ -2,13 +2,15 @@
 defined('ABSPATH') || exit;
 final class Tenoweb_Order_SMS_Admin {
     private $plugin;
+    private $tools;
     public function __construct($plugin) {
         $this->plugin=$plugin;
+        $this->tools=new Teno_Order_Tools($plugin,array($this,'sanitize'));
         Tenoweb_Order_Admin_UI::register(array($plugin,'api_key'));
         add_action('admin_menu',function() { add_menu_page('Teno Orders SMS','Teno Orders SMS','manage_woocommerce','tenoweb-order-sms',array($this,'page'),'dashicons-email-alt',57); });
         add_action('admin_bar_menu',array($this,'toolbar'),91);
         add_action('wp_dashboard_setup',function(){if(current_user_can('manage_woocommerce')) wp_add_dashboard_widget('tenoweb_order_credit','Teno Orders SMS — SMS.ir',array($this,'credit_widget'));});
-        add_action('admin_enqueue_scripts',function(){wp_enqueue_style('teno-orders-menu',plugins_url('../assets/menu.css',__FILE__),array(),'1.4.0');});
+        add_action('admin_enqueue_scripts',function(){wp_enqueue_style('teno-orders-menu',plugins_url('../assets/menu.css',__FILE__),array(),'1.5.0');});
         add_action('admin_init',function() {
             register_setting('tenoweb_order_sms',Tenoweb_Order_SMS::OPTION,array('sanitize_callback'=>array($this,'sanitize')));
             add_filter('option_page_capability_tenoweb_order_sms',function() { return 'manage_woocommerce'; });
@@ -120,6 +122,7 @@ final class Tenoweb_Order_SMS_Admin {
         exit;
     }
     public function page() {
+        if(current_user_can('manage_woocommerce') && isset($_GET['tools'])) {$this->tools->render();return;}
         if(!current_user_can('manage_woocommerce')) return;
         if(($_GET['tab']??'')==='logs') { $this->logs(); return; }
         $s=$this->plugin->settings();$active=0;

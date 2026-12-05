@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Teno Orders SMS
  * Description: Independent SMS.ir order status notifications for WooCommerce.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Requires at least: 6.5
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -19,6 +19,7 @@ require_once __DIR__.'/includes/updater.php';
 new Tenoweb_Order_SMS_Updater(__FILE__);
 require_once __DIR__.'/includes/variables.php';
 require_once __DIR__.'/includes/admin-ui.php';
+require_once __DIR__.'/includes/settings-tools.php';
 require_once __DIR__.'/includes/admin.php';
 
 final class Tenoweb_Order_SMS {
@@ -189,3 +190,5 @@ final class Tenoweb_Order_SMS {
 }
 new Tenoweb_Order_SMS();
 register_deactivation_hook(__FILE__,function() { wp_clear_scheduled_hook('tenoweb_order_sms_cleanup'); wp_clear_scheduled_hook('tenoweb_order_sms_deliver'); if(function_exists('as_unschedule_all_actions')) as_unschedule_all_actions('tenoweb_order_sms_deliver',null,'tenoweb-order-sms'); });
+
+register_activation_hook(__FILE__,array('Teno_Order_Tools','activate'));
