@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — 2026-12-05
+
+- Rename the product to Teno Orders SMS and always provide an independent top-level WordPress menu.
+- Add a dedicated teal identity, independent admin asset handles, toolbar credit item and dashboard widget.
+- Remove combined product navigation; preserve the shared SMS.ir key/balance cache and independent order rules/logs.
+
 ## 1.3.2 — 2026-12-05
 
 - Standardize plugin-provided numbers to English digits in dashboard text, previews, validation messages, credit balances, counters and pagination.

@@ -1,8 +1,8 @@
-# Tenoweb Order SMS for WooCommerce
+# Teno Orders SMS
 
 Queued SMS.ir order-status notifications for customers and store administrators, with Persian configuration UI.
 
-Version **1.3.2** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
+Version **1.4.0** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
 
 ## Install
 
@@ -12,7 +12,7 @@ Build locally with `python scripts/build.py`; upload the generated ZIP from `dis
 
 ## Configuration
 
-Open **Tenoweb → پیامک سفارش‌ها**. Set SMS.ir credentials, administrator mobile numbers, and one rule per status/audience. Each rule uses an approved provider template ID and named parameters. Preview against a test order before enabling. The local sample text does not change the provider's approved template.
+Open **Teno Orders SMS**. Set SMS.ir credentials, administrator mobile numbers, and one rule per status/audience. Each rule uses an approved provider template ID and named parameters. Preview against a test order before enabling. The local sample text does not change the provider's approved template.
 
 Supports registered custom statuses, initial status assignment, HPOS, legacy order storage, and status changes originating from classic or block checkout. Re-entering a status intentionally sends a new notification. Recipient filters are normalized and deduplicated per audience. `tenoweb_order_sms_recipients` customizes recipients; `tenoweb_order_sms_variables` extends the template context. Metadata expressions accept scalar values and block common secret/authentication keys. Values must be 1–25 Unicode characters.
 
@@ -96,3 +96,5 @@ The mobile panel includes code-length preview and editable rate-limit presets. T
 ### Updating from 1.2.x or 1.3.0
 
 Older updaters cleared their metadata cache after WordPress checked plugins. If Check again shows nothing, wait at least one minute on the Updates screen and click it again. If the update remains unavailable, upload the latest installable ZIP through Plugins → Add New → Upload Plugin and choose to replace the installed version. Do not delete the plugin first. Version 1.3.1 fixes the manual-check ordering for future updates. Host access to WordPress.org and GitHub is still required for online update discovery.
+
+The plugin has its own teal dashboard, top-level menu, toolbar credit item and dashboard widget, even alongside Teno SMS Login/Signup. Only the SMS.ir credential and cached balance are shared; rules and logs remain independent. Orders SMS requires WooCommerce.

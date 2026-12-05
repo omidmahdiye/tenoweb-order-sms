@@ -1,8 +1,8 @@
-=== Tenoweb Order SMS for WooCommerce ===
+=== Teno Orders SMS ===
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,10 @@ Order notifications react to WooCommerce order status changes and do not replace
 Security and reliability update. Invalid settings no longer change shared credentials. Normalized recipients are deduplicated and expired jobs do not send.
 
 == Changelog ==
+
+= 1.4.0 =
+* Separate Teno Orders SMS top-level menu, teal dashboard, toolbar item and credit widget.
+* Independent admin assets and navigation alongside Teno SMS Login/Signup.
 
 = 1.3.2 =
 * Use English digits consistently in dashboard counters, pagination, credit, previews, help text and validation messages.

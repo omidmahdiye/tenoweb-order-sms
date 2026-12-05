@@ -48,7 +48,7 @@ final class Tenoweb_Order_Admin_UI {
 
     public static function together() { return class_exists(self::KIND==='mobile' ? 'Tenoweb_Order_SMS' : 'Tenoweb_Mobile_Login'); }
     public static function page_url($logs=false) { return admin_url('admin.php?page='.(self::KIND==='mobile' ? 'tenoweb-mobile' : 'tenoweb-order-sms').($logs ? '&tab=logs' : '')); }
-    public static function title() { return self::KIND==='mobile' ? 'ورود با موبایل' : 'پیامک سفارش‌ها'; }
+    public static function title() { return 'Teno Orders SMS'; }
     public static function navigation() {
         return self::KIND==='mobile' ? array('connection'=>'اتصال پیامکی','login'=>'تجربه ورود','security'=>'امنیت و محدودیت‌ها','preferences'=>'تنظیمات تکمیلی','guide'=>'راهنما') : array('rules'=>'قوانین ارسال','connection'=>'اتصال و دریافت‌کنندگان','preferences'=>'تنظیمات گزارش','guide'=>'راهنما');
     }
@@ -58,8 +58,7 @@ final class Tenoweb_Order_Admin_UI {
         echo '<div class="tw-app '.(self::KIND==='mobile' ? 'tenoweb-otp' : 'tenoweb-os').'" dir="rtl" data-default-panel="'.$first.'" data-product="'.self::KIND.'">';
         echo '<header class="tw-masthead"><a class="tw-brand" href="'.esc_url(self::page_url()).'"><span class="tw-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>tenoweb<span class="tw-brand-caption">مدیریت ارتباط با مشتری</span></span></a><span class="tw-provider">Tenoweb | SMS.ir</span></header>';
         echo '<div class="tw-product-bar"><nav aria-label="افزونه‌های Tenoweb"><a class="is-current" aria-current="page" href="'.esc_url(self::page_url()).'">'.self::icon(self::KIND==='mobile' ? 'login' : 'rules').esc_html(self::title()).'</a>';
-        if(self::together()) echo '<a href="'.esc_url(admin_url('admin.php?page='.(self::KIND==='mobile' ? 'tenoweb-order-sms' : 'tenoweb-mobile'))).'">'.self::icon(self::KIND==='mobile' ? 'rules' : 'login').(self::KIND==='mobile' ? 'پیامک سفارش‌ها' : 'ورود با موبایل').'</a>';
-        echo '</nav><span class="tw-mode">'.(self::together() ? 'دو افزونه، یک اتصال پیامکی' : 'پنل مستقل').'</span></div>';
+        echo '</nav><span class="tw-mode">'.'پنل مستقل'.'</span></div>';
         echo '<div class="tw-workspace"><aside class="tw-rail"><span class="tw-rail-label">مدیریت افزونه</span><nav aria-label="بخش‌های پنل">';
         foreach(self::navigation() as $id=>$label) echo '<a href="'.esc_url(self::page_url().'#'.$id).'" '.(!$logs ? 'data-panel-link="'.$id.'"' : '').' class="tw-rail-link '.(!$logs && $id===$first ? 'is-current' : '').'">'.self::icon($id).'<span>'.esc_html($label).'</span></a>';
         echo '<a class="tw-rail-link '.($logs ? 'is-current' : '').'" '.($logs ? 'aria-current="page"' : '').' href="'.esc_url(self::page_url(true)).'">'.self::icon('logs').'<span>گزارش فعالیت</span></a></nav><div class="tw-rail-note">'.self::icon('security').'<strong>اطلاعات شما، در سایت شما</strong><p>شماره‌ها در گزارش ماسک می‌شوند. کد ورود و کلید API در خروجی گزارش نیستند.</p></div></aside>';

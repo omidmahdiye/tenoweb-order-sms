@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Tenoweb WooCommerce Order SMS
+ * Plugin Name: Teno Orders SMS
  * Description: Independent SMS.ir order status notifications for WooCommerce.
- * Version: 1.3.2
+ * Version: 1.4.0
  * Requires at least: 6.5
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html

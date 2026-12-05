@@ -101,7 +101,7 @@ final class Tenoweb_Order_SMS_Updater {
         $release = $this->release();
         if(!$release) return $result;
         $info = array(
-            'name' => 'Tenoweb Order SMS for WooCommerce',
+            'name' => 'Teno Orders SMS',
             'slug' => $this->slug,
             'version' => $release['version'],
             'author' => 'Tenoweb',
@@ -110,7 +110,7 @@ final class Tenoweb_Order_SMS_Updater {
             'requires_php' => $release['requires_php'],
             'download_link' => $release['package'],
             'sections' => array(
-                'description' => '<p>'.esc_html('Tenoweb Order SMS for WooCommerce — releases and documentation on GitHub.').'</p>',
+                'description' => '<p>'.esc_html('Teno Orders SMS — releases and documentation on GitHub.').'</p>',
                 'changelog' => '<pre style="white-space:pre-wrap">'.esc_html($release['notes']).'</pre>',
             ),
         );

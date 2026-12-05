@@ -5,11 +5,11 @@
     font-display: swap;
 }
 .tw-app {
-    --tw-ink: #152c4b;
+    --tw-ink: #143c3a;
     --tw-muted: #64748b;
     --tw-line: #dfe6ef;
-    --tw-blue: #315ae8;
-    --tw-bg: #edf1f7;
+    --tw-blue: #087f79;
+    --tw-bg: #edf6f4;
     --tw-green: #137b68;
     --tw-red: #bd343a;
     font-family: TenowebVazirmatn, Tahoma, sans-serif;
@@ -68,7 +68,7 @@
     text-decoration: underline;
 }
 .tw-app :is(a, button, input, textarea, select, summary):focus-visible {
-    outline: 3px solid #9aafff;
+    outline: 3px solid #7bcfc3;
     outline-offset: 3px;
     box-shadow: none;
 }
@@ -162,12 +162,12 @@
     border-color: var(--tw-blue);
 }
 .tw-app .tw-button--primary:hover {
-    background: #2445c0;
+    background: #06645f;
 }
 .tw-app .tw-button--secondary {
-    border-color: #ccd8ee;
-    background: #f4f7ff;
-    color: #2d4eb4;
+    border-color: #b9dcd5;
+    background: #f0faf7;
+    color: #096e66;
 }
 .tw-app .tw-button--quiet {
     background: transparent;
@@ -231,7 +231,7 @@
 }
 .tw-brand-mark i:nth-child(2) {
     height: 39px;
-    background: #7592ff;
+    background: #51bdad;
 }
 .tw-brand-mark i:nth-child(3) {
     height: 22px;
@@ -304,11 +304,11 @@
     text-decoration: none;
 }
 .tw-rail-link:hover {
-    background: #edf1f7;
+    background: #edf6f4;
 }
 .tw-app .tw-rail-link.is-current {
-    color: #2e50c8;
-    background: #e8eeff;
+    color: #096e66;
+    background: #ddf2eb;
     font-weight: 700;
 }
 .tw-rail-note {
@@ -385,7 +385,7 @@
 .tw-section-icon {
     width: 40px;
     height: 40px;
-    background: #e4ebff;
+    background: #e0f2ec;
     color: var(--tw-blue);
     display: grid;
     place-items: center;
@@ -409,7 +409,7 @@
     margin-bottom: 18px;
 }
 .tw-connection {
-    border-top: 3px solid #6987f5;
+    border-top: 3px solid #43a897;
 }
 .tw-connection-brand,
 .tw-subheading {
@@ -431,7 +431,7 @@
 }
 .tw-pill {
     display: inline-block;
-    background: #edf1f7;
+    background: #edf6f4;
     color: #62738c;
     border-radius: 5px;
     padding: 3px 9px;
@@ -537,10 +537,10 @@
 .tw-notice {
     padding: 13px 16px;
     border-radius: 8px;
-    background: #eef3ff;
+    background: #eff8f5;
     color: #4b6082;
     font-size: 12px;
-    border-inline-start: 3px solid #88a0f1;
+    border-inline-start: 3px solid #77bfae;
     margin: 18px 0;
 }
 .tw-note--warning {
@@ -600,7 +600,7 @@
     height: 42px;
     place-items: center;
     color: var(--tw-blue);
-    background: #ecf0ff;
+    background: #edf8f3;
     border-radius: 12px;
     margin-bottom: 12px;
 }
@@ -693,7 +693,7 @@
     transform: translateX(16px);
 }
 .tw-switch input:focus-visible + span {
-    outline: 3px solid #9aafff;
+    outline: 3px solid #7bcfc3;
     outline-offset: 3px;
 }
 .tw-actions {
@@ -734,7 +734,7 @@
     background: #d99836;
 }
 .is-dirty .tw-savebar {
-    border-color: #bdcafa;
+    border-color: #b8dfd3;
 }
 .tw-footer {
     display: flex;

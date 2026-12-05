@@ -5,7 +5,10 @@ final class Tenoweb_Order_SMS_Admin {
     public function __construct($plugin) {
         $this->plugin=$plugin;
         Tenoweb_Order_Admin_UI::register(array($plugin,'api_key'));
-        add_action('admin_menu',function() { if(class_exists('Tenoweb_Mobile_Login')) add_submenu_page('tenoweb-mobile','پیامک سفارش‌ها','پیامک سفارش‌ها','manage_woocommerce','tenoweb-order-sms',array($this,'page')); else add_menu_page('پیامک سفارش‌ها','Tenoweb','manage_woocommerce','tenoweb-order-sms',array($this,'page'),'dashicons-email-alt',56); });
+        add_action('admin_menu',function() { add_menu_page('Teno Orders SMS','Teno Orders SMS','manage_woocommerce','tenoweb-order-sms',array($this,'page'),'dashicons-email-alt',57); });
+        add_action('admin_bar_menu',array($this,'toolbar'),91);
+        add_action('wp_dashboard_setup',function(){if(current_user_can('manage_woocommerce')) wp_add_dashboard_widget('tenoweb_order_credit','Teno Orders SMS — SMS.ir',array($this,'credit_widget'));});
+        add_action('admin_enqueue_scripts',function(){wp_enqueue_style('teno-orders-menu',plugins_url('../assets/menu.css',__FILE__),array(),'1.4.0');});
         add_action('admin_init',function() {
             register_setting('tenoweb_order_sms',Tenoweb_Order_SMS::OPTION,array('sanitize_callback'=>array($this,'sanitize')));
             add_filter('option_page_capability_tenoweb_order_sms',function() { return 'manage_woocommerce'; });
@@ -13,13 +16,32 @@ final class Tenoweb_Order_SMS_Admin {
         add_action('admin_post_tenoweb_order_sms_clear_logs',array($this,'clear_logs'));
         add_action('admin_enqueue_scripts',function($hook) {
             if(strpos($hook,'tenoweb-order-sms')===false) return;
-            wp_enqueue_style('tenoweb-admin-ui',plugins_url('../assets/admin-ui.css',__FILE__),array(),(string)filemtime(__DIR__.'/../assets/admin-ui.css'));
-            wp_enqueue_script('tenoweb-admin-ui',plugins_url('../assets/admin-ui.js',__FILE__),array(),(string)filemtime(__DIR__.'/../assets/admin-ui.js'),true);
-            wp_localize_script('tenoweb-admin-ui','tenowebAdminUI',array('url'=>admin_url('admin-ajax.php'),'action'=>'tenoweb_order_admin_connection','nonce'=>wp_create_nonce('tenoweb_order_admin_connection')));
-            wp_enqueue_script('tenoweb-order-sms-admin',plugins_url('../assets/admin.js',__FILE__),array('tenoweb-admin-ui'),(string)filemtime(__DIR__.'/../assets/admin.js'),true);
+            wp_enqueue_style('tenoweb-order-admin-ui',plugins_url('../assets/admin-ui.css',__FILE__),array(),(string)filemtime(__DIR__.'/../assets/admin-ui.css'));
+            wp_enqueue_script('tenoweb-order-admin-ui',plugins_url('../assets/admin-ui.js',__FILE__),array(),(string)filemtime(__DIR__.'/../assets/admin-ui.js'),true);
+            wp_localize_script('tenoweb-order-admin-ui','tenowebAdminUI',array('url'=>admin_url('admin-ajax.php'),'action'=>'tenoweb_order_admin_connection','nonce'=>wp_create_nonce('tenoweb_order_admin_connection')));
+            wp_enqueue_script('tenoweb-order-sms-admin',plugins_url('../assets/admin.js',__FILE__),array('tenoweb-order-admin-ui'),(string)filemtime(__DIR__.'/../assets/admin.js'),true);
             wp_localize_script('tenoweb-order-sms-admin','tenowebOrderSMS',array('url'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('tenoweb_order_sms_preview')));
         });
         add_action('wp_ajax_tenoweb_order_sms_preview',array($this,'preview'));
+    }
+    private function credit_label() {
+        if(!$this->plugin->api_key()) return 'تنظیم نشده';
+        $cached=get_transient('tenoweb_sms_credit');
+        if($cached===false) {
+            $response=wp_remote_get('https://api.sms.ir/v1/credit',array('timeout'=>10,'redirection'=>0,'limit_response_size'=>65536,'headers'=>array('X-API-KEY'=>$this->plugin->api_key(),'Accept'=>'application/json')));
+            $body=is_wp_error($response) ? array() : json_decode(wp_remote_retrieve_body($response),true);
+            $cached=!is_wp_error($response) && wp_remote_retrieve_response_code($response)===200 && (int)($body['status']??0)===1 && is_numeric($body['data']??null) ? array('value'=>$body['data']) : array('error'=>true);
+            set_transient('tenoweb_sms_credit',$cached,isset($cached['error']) ? 60 : 300);
+        }
+        return isset($cached['value']) && is_numeric($cached['value']) ? sprintf('%.0f',floor((float)$cached['value'])) : 'نامشخص';
+    }
+    public function toolbar($bar) {
+        if(!current_user_can('manage_woocommerce')) return;
+        $bar->add_node(array('id'=>'tenoweb-orders-credit','parent'=>'top-secondary','title'=>esc_html('Teno Orders: '.$this->credit_label()),'href'=>admin_url('admin.php?page=tenoweb-order-sms')));
+    }
+    public function credit_widget() {
+        if(!current_user_can('manage_woocommerce')) return;
+        echo '<p>'.esc_html('شارژ پنل: '.$this->credit_label()).'</p><a href="'.esc_url(admin_url('admin.php?page=tenoweb-order-sms')).'">Teno Orders SMS</a>';
     }
     private function invalid($message) { add_settings_error(Tenoweb_Order_SMS::OPTION,'invalid',$message); return get_option(Tenoweb_Order_SMS::OPTION,array()); }
     public function sanitize($input) {
