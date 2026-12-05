@@ -42,3 +42,14 @@ The initial matrix run could not start: GitHub reported that the owner account i
 - New tests cover no-mutation dry runs, failed-test blocking, tested-commit publication, dirty/changed source rejection, wrong remotes, published-version protection and credential handling.
 - Both workflows passed actionlint after adding local-tag routing. Existing credentials were checked read-only and have write access to both repositories; no artificial plugin release was created for this validation.
 - Local publishing uses the installed PHP runtime, not the hosted PHP matrix, and retains the same public release assets consumed by the WordPress updater.
+
+## Persian interface and plugin media — 2026-12-05
+
+- Test site and administrator locale: `fa_IR`; official WordPress 7.1.5 and WooCommerce 11.3.1 Persian language packs installed.
+- Capture screenshots from the actual Persian RTL interface, not translated mockups. Screenshots use local demonstration data; SMS and email are intercepted.
+- For subsequent UI releases, verify dashboards, setup wizard and customer forms at desktop, 768px and 390px widths in Persian WordPress. Keep plugin controls and numeric values readable in RTL.
+- Packaged banner/icon dimensions and local screenshot metadata covered by updater regression tests.
+- Plugin details remain available when the release service is unavailable; update download URLs still require validated release metadata.
+
+- Refreshed UI: all settings sections checked in both display modes at 390/768/1440px; preference persistence across both plugins and system color-scheme changes verified in the browser.
+- Login light/dark presets saved through the admin and dark styling verified on OTP/password/signup/recovery/expired reset routes.

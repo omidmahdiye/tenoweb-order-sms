@@ -175,7 +175,7 @@ function admin_url($path) {return '/'.$path;}
     check(strpos($html,'id="tenoweb-os-settings" class="tw-settings-form" novalidate')!==false,'Native validation disabled for collapsed inactive rules');
     check(strpos($html,'tenoweb-os-api-key')!==false && strpos($html,'api_key')!==false,'Own API key configuration shown');
     check(strpos($html,'page=tenoweb-mobile')===false,'Settings do not link to mobile login');
-    check(strpos($html,'tw-summary')!==false && strpos($html,'tw-product-bar')!==false,'Settings overview and plugin navigation are rendered');
+    check(strpos($html,'tw-summary')!==false && strpos($html,'tw-product-name')!==false,'Settings overview and plugin navigation are rendered');
     check(strpos($html,'tenoweb-os-rule-fields')!==false && strpos($html,'aria-expanded="false"')!==false,'Inactive rule fields are progressively disclosed');
     $styles='<style>body{font:14px Tahoma,Arial;background:#f0f0f1;margin:24px}input,select,textarea,button{box-sizing:border-box;font:inherit;border:1px solid #8c8f94;border-radius:3px;padding:8px}button{cursor:pointer;background:#f6f7f7;color:#2271b1}table{width:100%;border-collapse:collapse;border:1px solid #ddd}th{text-align:right;padding:10px}h1,h2,h3{line-height:1.5}.button-primary{background:#2271b1;color:white}textarea{resize:vertical}.large-text{width:100%}</style><link rel="stylesheet" href="../assets/admin-ui.css">';
     file_put_contents(__DIR__.'/admin-preview.html','<!doctype html><html lang="fa" dir="rtl"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$styles.$html.'<script>window.tenowebOrderSMS={url:"/ajax",nonce:"test"};</script><script src="../assets/admin-ui.js"></script><script src="../assets/admin.js"></script></html>');

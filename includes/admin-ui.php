@@ -48,7 +48,7 @@ final class Tenoweb_Order_Admin_UI {
 
     public static function together() { return class_exists(self::KIND==='mobile' ? 'Tenoweb_Order_SMS' : 'Tenoweb_Mobile_Login'); }
     public static function page_url($logs=false) { return admin_url('admin.php?page='.(self::KIND==='mobile' ? 'tenoweb-mobile' : 'tenoweb-order-sms').($logs ? '&tab=logs' : '')); }
-    public static function title() { return 'Teno Orders SMS'; }
+    public static function title() { return 'پیامک سفارشات تنو'; }
     public static function navigation() {
         return self::KIND==='mobile' ? array('connection'=>'اتصال پیامکی','login'=>'ورود و ثبت‌نام','security'=>'امنیت','preferences'=>'سایر تنظیمات','guide'=>'راهنما') : array('rules'=>'قوانین ارسال','connection'=>'اتصال و دریافت‌کنندگان','preferences'=>'تنظیمات گزارش','guide'=>'راهنما');
     }
@@ -56,9 +56,7 @@ final class Tenoweb_Order_Admin_UI {
     public static function open($logs,$stats) {
         $first=self::KIND==='mobile' ? 'connection' : 'rules';
         echo '<div class="tw-app '.(self::KIND==='mobile' ? 'tenoweb-otp' : 'tenoweb-os').'" dir="rtl" data-default-panel="'.$first.'" data-product="'.self::KIND.'">';
-        echo '<header class="tw-masthead"><a class="tw-brand" href="https://tenoweb.com/" target="_blank" rel="noopener noreferrer"><img class="tw-brand-logo" src="'.esc_url(plugins_url('../assets/brand/tenoweb-primary-brand-on-light.svg',__FILE__)).'" width="1560" height="430" alt="Tenoweb"></a></header>';
-        echo '<div class="tw-product-bar"><nav aria-label="افزونه‌های Tenoweb"><a class="is-current" aria-current="page" href="'.esc_url(self::page_url()).'">'.self::icon(self::KIND==='mobile' ? 'login' : 'rules').esc_html(self::title()).'</a>';
-        echo '</nav></div>';
+        echo '<header class="tw-masthead"><div class="tw-identity"><a class="tw-brand" href="https://tenoweb.com/" target="_blank" rel="noopener noreferrer"><img class="tw-brand-logo" src="'.esc_url(plugins_url('../assets/brand/tenoweb-primary-brand-on-light.svg',__FILE__)).'" width="1560" height="430" alt="Tenoweb"></a><span class="tw-product-name">'.esc_html(self::title()).'</span></div><div class="tw-display-mode" role="group" aria-label="نمایش پنل"><button type="button" data-display-mode="light" aria-pressed="false">روشن</button><button type="button" data-display-mode="dark" aria-pressed="false">تیره</button><button type="button" data-display-mode="system" aria-pressed="true">سیستم</button></div></header>';
         echo '<div class="tw-workspace"><aside class="tw-rail"><nav aria-label="بخش‌های پنل">';
         foreach(self::navigation() as $id=>$label) echo '<a href="'.esc_url(self::page_url().'#'.$id).'" '.(!$logs ? 'data-panel-link="'.$id.'"' : '').' class="tw-rail-link '.(!$logs && $id===$first ? 'is-current' : '').'">'.self::icon($id).'<span>'.esc_html($label).'</span></a>';
         echo '<a class="tw-rail-link '.($logs ? 'is-current' : '').'" '.($logs ? 'aria-current="page"' : '').' href="'.esc_url(self::page_url(true)).'">'.self::icon('logs').'<span>گزارش فعالیت</span></a></nav></aside>';

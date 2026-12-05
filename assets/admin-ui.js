@@ -2,6 +2,27 @@
     "use strict";
     const app = document.querySelector(".tw-app");
     if (!app) return;
+    const displayButtons = [...app.querySelectorAll('[data-display-mode]')];
+    const scheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    let displayMode = 'system';
+    try { displayMode = localStorage.getItem('tenoweb-display-mode') || 'system'; } catch (_) {}
+    if (!['light', 'dark', 'system'].includes(displayMode)) displayMode = 'system';
+    function applyDisplayMode() {
+        app.dataset.colorMode = displayMode === 'system' ? (scheme?.matches ? 'dark' : 'light') : displayMode;
+        displayButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.displayMode === displayMode)));
+    }
+    displayButtons.forEach(button => button.addEventListener('click', () => {
+        displayMode = button.dataset.displayMode;
+        try { localStorage.setItem('tenoweb-display-mode', displayMode); } catch (_) {}
+        applyDisplayMode();
+    }));
+    scheme?.addEventListener?.('change', applyDisplayMode);
+    window.addEventListener('storage', event => {
+        if(event.key !== 'tenoweb-display-mode') return;
+        displayMode = ['light','dark','system'].includes(event.newValue) ? event.newValue : 'system';
+        applyDisplayMode();
+    });
+    applyDisplayMode();
     const form = app.querySelector(".tw-settings-form");
     const panels = [...app.querySelectorAll("[data-panel]")];
     const storageKey = "tenoweb-panel-" + app.dataset.product;

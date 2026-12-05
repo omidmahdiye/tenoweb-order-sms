@@ -1,10 +1,10 @@
 [![Tenoweb](assets/brand/tenoweb-horizontal-brand-on-light.svg)](https://tenoweb.com/)
 
-# Teno Orders SMS
+# پیامک سفارشات تنو
 
 Queued SMS.ir order-status notifications for customers and store administrators, with Persian configuration UI.
 
-Version **1.5.2** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
+Version **1.6.0** · GPL-2.0-or-later · PHP 7.4+ · WordPress 6.5+ · WooCommerce required.
 
 ## Install
 
@@ -14,7 +14,7 @@ Build locally with `python scripts/build.py`; upload the generated ZIP from `dis
 
 ## Configuration
 
-Open **Teno Orders SMS**. Set SMS.ir credentials, administrator mobile numbers, and one rule per status/audience. Each rule uses an approved provider template ID and named parameters. Preview against a test order before enabling. The local sample text does not change the provider's approved template.
+Open **پیامک سفارشات تنو**. Set SMS.ir credentials, administrator mobile numbers, and one rule per status/audience. Each rule uses an approved provider template ID and named parameters. Preview against a test order before enabling. The local sample text does not change the provider's approved template.
 
 Supports registered custom statuses, initial status assignment, HPOS, legacy order storage, and status changes originating from classic or block checkout. Re-entering a status intentionally sends a new notification. Recipient filters are normalized and deduplicated per audience. `tenoweb_order_sms_recipients` customizes recipients; `tenoweb_order_sms_variables` extends the template context. Metadata expressions accept scalar values and block common secret/authentication keys. Values must be 1–25 Unicode characters.
 
@@ -99,10 +99,24 @@ The mobile panel includes code-length preview and editable rate-limit presets. T
 
 Older updaters cleared their metadata cache after WordPress checked plugins. If Check again shows nothing, wait at least one minute on the Updates screen and click it again. If the update remains unavailable, upload the latest installable ZIP through Plugins → Add New → Upload Plugin and choose to replace the installed version. Do not delete the plugin first. Version 1.3.1 fixes the manual-check ordering for future updates. Host access to WordPress.org and GitHub is still required for online update discovery.
 
-The plugin has its own teal dashboard, top-level menu, toolbar credit item and dashboard widget, even alongside Teno SMS Login/Signup. Only the SMS.ir credential and cached balance are shared; rules and logs remain independent. Orders SMS requires WooCommerce.
+The plugin has its own teal dashboard, top-level menu, toolbar credit item and dashboard widget, even alongside ورود پیامکی تنو. Only the SMS.ir credential and cached balance are shared; rules and logs remain independent. Orders SMS requires WooCommerce.
 
 ## Setup wizard and portable settings
 
 The first single-site activation of a fresh installation opens a lightweight setup wizard. Bulk/network activation does not force a redirect. Existing installations are not interrupted during an upgrade. Use **راه‌اندازی گام‌به‌گام** in the dashboard to run setup at any time. All steps read the current saved configuration; a saved API key is represented by its saved status, never displayed. Back/Next navigation does not save anything. **فعلاً رد کردن** discards unsaved edits after confirmation; final Save applies the normal settings validation. Reactivation does not restart a skipped/completed wizard.
 
 Use **خروجی / ورود تنظیمات** to download a JSON file or import one from the same plugin. Exports omit API keys, users, logs, login-page IDs and logo attachment IDs. The destination's API key and local references are preserved. Order exports include configured team recipient numbers, so treat exported files as private configuration. Imports accept files up to 256 KiB, validate the schema and ranges, and show current/new values before confirmation. Missing top-level settings are retained; imported rule sets replace the applicable registered-status configuration. Custom order statuses must exist at the destination before importing. If settings change after preview, upload the file again instead of overwriting newer edits. Preview data expires after 15 minutes and is restricted to the current administrator. Download the current settings before importing; disabling logging retains the existing plugin behavior of deleting its stored logs.
+
+## Screenshots
+
+Captured in Persian WordPress (`fa_IR`, RTL) using local demonstration settings.
+
+![قوانین پیامک سفارش‌ها](assets/media/screenshot-1.png)
+
+![راه‌اندازی اتصال پیامکی](assets/media/screenshot-2.png)
+
+![پنل تیره](assets/media/screenshot-3.png)
+
+## Display modes
+
+Use روشن / تیره / سیستم in the panel header. The browser remembers this display preference across both Teno panels; it does not change website settings.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 — 2026-12-05
+
+- Use Persian plugin names throughout menus, toolbar, dashboards and plugin information.
+- Redesign admin surfaces, navigation, controls and typography; add persistent light/dark/system display preference.
+- Bundle branded icons, standard and high-resolution banners, and real Persian WordPress screenshots; keep images local and plugin details available during update-service outages.
+- Validate RTL interface in Persian WordPress and WooCommerce at desktop, tablet and phone sizes.
+
 ## 1.5.2 — 2026-12-05
 
 - Replace promotional dashboard headings with concise task labels; remove redundant captions and sidebar copy.

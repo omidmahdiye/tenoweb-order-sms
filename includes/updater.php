@@ -12,6 +12,7 @@ final class Tenoweb_Order_SMS_Updater {
         $this->file = $file;
         add_filter('update_plugins_github.com', array($this, 'update'), 10, 4);
         add_filter('plugins_api', array($this, 'information'), 10, 3);
+        add_filter('plugin_row_meta', array($this, 'details_link'), 10, 2);
         // Core checks plugins at priority 10; invalidate both caches before it runs.
         add_action('load-update-core.php', array($this, 'manual_check'), 1);
         add_action('upgrader_process_complete', array($this, 'clear_cache'), 10, 0);
@@ -87,11 +88,38 @@ final class Tenoweb_Order_SMS_Updater {
         return $data;
     }
 
+    public function details_link($links, $file) {
+        if($file !== plugin_basename($this->file) || !current_user_can('install_plugins')) return $links;
+        foreach($links as $link) if(strpos($link, 'plugin-information') !== false && strpos($link, $this->slug) !== false) return $links;
+        $url = network_admin_url('plugin-install.php?tab=plugin-information&plugin='.$this->slug.'&TB_iframe=true&width=600&height=550');
+        $links[] = '<a class="thickbox open-plugin-details-modal" href="'.esc_url($url).'">نمایش جزئیات</a>';
+        return $links;
+    }
+
+    private function media() {
+        $base = plugins_url('assets/media/', $this->file);
+        return array(
+            'icons' => array('1x' => $base.'icon-128x128.png', '2x' => $base.'icon-256x256.png'),
+            'banners' => array('low' => $base.'banner-772x250.png', 'high' => $base.'banner-1544x500.png'),
+        );
+    }
+
+    private function screenshots() {
+        $captions = array('قوانین پیامک سفارش‌ها','راه‌اندازی اتصال پیامکی','پنل در حالت تیره');
+        $html = '<ol>';
+        foreach($captions as $index => $caption) {
+            $url = plugins_url('assets/media/screenshot-'.($index + 1).'.png', $this->file);
+            $html .= '<li><a href="'.esc_url($url).'" target="_blank"><img src="'.esc_url($url).'" alt="'.esc_attr($caption).'"></a><p>'.esc_html($caption).'</p></li>';
+        }
+        return $html.'</ol>';
+    }
+
     public function update($update, $plugin_data, $plugin_file, $locales) {
         if($plugin_file !== plugin_basename($this->file)) return $update;
         $release = $this->release();
         if(!$release) return $update;
         unset($release['notes']);
+        $release = array_merge($release, $this->media());
         // Core compares the installed version, renders the notice, and installs the ZIP.
         return $release;
     }
@@ -99,9 +127,13 @@ final class Tenoweb_Order_SMS_Updater {
     public function information($result, $action, $args) {
         if($action !== 'plugin_information' || !is_object($args) || ($args->slug ?? '') !== $this->slug) return $result;
         $release = $this->release();
-        if(!$release) return $result;
+        if(!$release) {
+            $headers = get_file_data($this->file, array('version'=>'Version','requires'=>'Requires at least','requires_php'=>'Requires PHP'));
+            $release = array_merge($headers, array('package'=>'','notes'=>''));
+        }
+        $media = $this->media();
         $info = array(
-            'name' => 'Teno Orders SMS',
+            'name' => 'پیامک سفارشات تنو',
             'slug' => $this->slug,
             'version' => $release['version'],
             'author' => '<a href="https://tenoweb.com/">Tenoweb</a>',
@@ -109,8 +141,14 @@ final class Tenoweb_Order_SMS_Updater {
             'requires' => $release['requires'],
             'requires_php' => $release['requires_php'],
             'download_link' => $release['package'],
+            'banners' => $media['banners'],
+            'icons' => $media['icons'],
+            'external' => true,
             'sections' => array(
-                'description' => '<p>'.esc_html('Teno Orders SMS — by Tenoweb.').'</p>',
+                'description' => '<p>'.esc_html('ارسال پیامک وضعیت سفارش به مشتری و مدیر فروشگاه. برای ووکامرس و SMS.ir.').'</p>',
+                'installation' => '<ol><li>ووکامرس و افزونه را فعال کنید.</li><li>کلید SMS.ir و شماره مدیر را ذخیره کنید.</li><li>قالب و گیرندگان هر وضعیت سفارش را مشخص کنید.</li><li>پیش‌نمایش را بررسی و قوانین موردنظر را فعال کنید.</li></ol>',
+                'faq' => '<h3>ووکامرس لازم است؟</h3><p>بله. این افزونه پیامک وضعیت سفارش‌های ووکامرس را ارسال می‌کند.</p><h3>افزونه ورود پیامکی لازم است؟</h3><p>خیر. هر افزونه مستقل است؛ در صورت استفاده همزمان، کلید SMS.ir مشترک است.</p><h3>پیش‌نمایش پیامک ارسال می‌کند؟</h3><p>خیر. پیش‌نمایش فقط برای بررسی متن و پارامترهاست.</p>',
+                'screenshots' => $this->screenshots(),
                 'changelog' => '<pre style="white-space:pre-wrap">'.esc_html($release['notes']).'</pre>',
             ),
         );

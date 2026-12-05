@@ -7,10 +7,10 @@ final class Tenoweb_Order_SMS_Admin {
         $this->plugin=$plugin;
         $this->tools=new Teno_Order_Tools($plugin,array($this,'sanitize'));
         Tenoweb_Order_Admin_UI::register(array($plugin,'api_key'));
-        add_action('admin_menu',function() { add_menu_page('Teno Orders SMS','Teno Orders SMS','manage_woocommerce','tenoweb-order-sms',array($this,'page'),'dashicons-email-alt',57); });
+        add_action('admin_menu',function() { add_menu_page('پیامک سفارشات تنو','پیامک سفارشات تنو','manage_woocommerce','tenoweb-order-sms',array($this,'page'),'dashicons-email-alt',57); });
         add_action('admin_bar_menu',array($this,'toolbar'),91);
-        add_action('wp_dashboard_setup',function(){if(current_user_can('manage_woocommerce')) wp_add_dashboard_widget('tenoweb_order_credit','Teno Orders SMS — SMS.ir',array($this,'credit_widget'));});
-        add_action('admin_enqueue_scripts',function(){wp_enqueue_style('teno-orders-menu',plugins_url('../assets/menu.css',__FILE__),array(),'1.5.2');});
+        add_action('wp_dashboard_setup',function(){if(current_user_can('manage_woocommerce')) wp_add_dashboard_widget('tenoweb_order_credit','پیامک سفارشات تنو — SMS.ir',array($this,'credit_widget'));});
+        add_action('admin_enqueue_scripts',function(){wp_enqueue_style('teno-orders-menu',plugins_url('../assets/menu.css',__FILE__),array(),'1.6.0');});
         add_action('admin_init',function() {
             register_setting('tenoweb_order_sms',Tenoweb_Order_SMS::OPTION,array('sanitize_callback'=>array($this,'sanitize')));
             add_filter('option_page_capability_tenoweb_order_sms',function() { return 'manage_woocommerce'; });
@@ -39,11 +39,11 @@ final class Tenoweb_Order_SMS_Admin {
     }
     public function toolbar($bar) {
         if(!current_user_can('manage_woocommerce')) return;
-        $bar->add_node(array('id'=>'tenoweb-orders-credit','parent'=>'top-secondary','title'=>esc_html('Teno Orders: '.$this->credit_label()),'href'=>admin_url('admin.php?page=tenoweb-order-sms')));
+        $bar->add_node(array('id'=>'tenoweb-orders-credit','parent'=>'top-secondary','title'=>esc_html('پیامک سفارشات تنو: '.$this->credit_label()),'href'=>admin_url('admin.php?page=tenoweb-order-sms')));
     }
     public function credit_widget() {
         if(!current_user_can('manage_woocommerce')) return;
-        echo '<p>'.esc_html('شارژ پنل: '.$this->credit_label()).'</p><a href="'.esc_url(admin_url('admin.php?page=tenoweb-order-sms')).'">Teno Orders SMS</a>';
+        echo '<p>'.esc_html('شارژ پنل: '.$this->credit_label()).'</p><a href="'.esc_url(admin_url('admin.php?page=tenoweb-order-sms')).'">پیامک سفارشات تنو</a>';
     }
     private function invalid($message) { add_settings_error(Tenoweb_Order_SMS::OPTION,'invalid',$message); return get_option(Tenoweb_Order_SMS::OPTION,array()); }
     public function sanitize($input) {

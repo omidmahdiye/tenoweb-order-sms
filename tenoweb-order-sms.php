@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Teno Orders SMS
- * Description: Independent SMS.ir order status notifications for WooCommerce.
- * Version: 1.5.2
+ * Plugin Name: پیامک سفارشات تنو
+ * Description: ارسال پیامک وضعیت سفارش به مشتری و مدیر فروشگاه با SMS.ir.
+ * Version: 1.6.0
  * Requires at least: 6.5
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html

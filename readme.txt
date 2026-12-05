@@ -1,8 +1,8 @@
-=== Teno Orders SMS ===
+=== پیامک سفارشات تنو ===
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,17 @@ Order notifications react to WooCommerce order status changes and do not replace
 = 1.1.0 =
 Security and reliability update. Invalid settings no longer change shared credentials. Normalized recipients are deduplicated and expired jobs do not send.
 
+== Screenshots ==
+
+1. قوانین پیامک سفارش‌ها
+2. راه‌اندازی اتصال پیامکی
+3. پنل در حالت تیره
+
 == Changelog ==
+
+= 1.6.0 =
+* Persian plugin name, refreshed admin interface with light/dark/system display modes, and local plugin banners, icons and screenshots.
+
 
 = 1.5.2 =
 * Simplify Persian dashboard labels and remove redundant promotional text.
@@ -53,8 +63,8 @@ Security and reliability update. Invalid settings no longer change shared creden
 * Reuse the existing order rule editor and validation in setup, preserving current recipients and rules.
 
 = 1.4.0 =
-* Separate Teno Orders SMS top-level menu, teal dashboard, toolbar item and credit widget.
-* Independent admin assets and navigation alongside Teno SMS Login/Signup.
+* Separate پیامک سفارشات تنو top-level menu, teal dashboard, toolbar item and credit widget.
+* Independent admin assets and navigation alongside ورود پیامکی تنو.
 
 = 1.3.2 =
 * Use English digits consistently in dashboard counters, pagination, credit, previews, help text and validation messages.
