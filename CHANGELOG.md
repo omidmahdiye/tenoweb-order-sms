@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.2 — 2026-12-05
+
+- Replace promotional dashboard headings with concise task labels; remove redundant captions and sidebar copy.
+- Shorten setup and transfer actions, and correct the login preview guidance.
+
 ## 1.5.1 — 2026-12-05
 
 - Use the supplied official Tenoweb vector logo in dashboards and setup wizards.
