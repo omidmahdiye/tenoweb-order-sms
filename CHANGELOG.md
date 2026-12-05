@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1 — 2026-12-05
+
+- Make the independent order SMS dashboard more compact with larger, more readable labels and controls.
+- Show collapsed order status rules in two desktop columns; expanded rules retain full-width editing and mobile layouts remain single-column.
+- Refresh bundled light/dark dashboard screenshots. Preserve existing SMS rules, credentials and update behavior.
+
 ## 1.6.0 — 2026-12-05
 
 - Use Persian plugin names throughout menus, toolbar, dashboards and plugin information.

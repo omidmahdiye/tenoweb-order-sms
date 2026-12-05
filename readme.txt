@@ -2,7 +2,7 @@
 Tags: woocommerce, sms, sms-ir, persian
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,11 @@ Security and reliability update. Invalid settings no longer change shared creden
 3. پنل در حالت تیره
 
 == Changelog ==
+
+= 1.6.1 =
+* Make the independent order SMS dashboard more compact with larger, more readable labels and controls.
+* Show collapsed order status rules in two desktop columns; expanded rules retain full-width editing and mobile layouts remain single-column.
+* Refresh bundled light/dark dashboard screenshots. Preserve existing SMS rules, credentials and update behavior.
 
 = 1.6.0 =
 * Persian plugin name, refreshed admin interface with light/dark/system display modes, and local plugin banners, icons and screenshots.
